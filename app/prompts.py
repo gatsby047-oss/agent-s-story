@@ -78,7 +78,9 @@ def build_character_prompts(
         "emotion_state": character.emotion_state.to_dict(),
         "growth_state": character.growth_state.to_dict(),
         "growth_notes": character.growth_notes[-4:],
-        "recent_inner_thoughts": [thought.to_dict() for thought in character.latest_inner_thoughts(limit=3)],
+        "recent_inner_thoughts": [
+            thought.to_dict() for thought in character.latest_inner_thoughts(limit=3)
+        ],
         "recent_action_history": character.action_history[-3:],
         "salient_memories": [
             {

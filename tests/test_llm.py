@@ -1,8 +1,6 @@
 """Tests for LLM integration and client functionality."""
 
-import json
-from pathlib import Path
-from unittest.mock import MagicMock, PropertyMock, patch
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -217,7 +215,14 @@ class TestLLMCharacterAgent:
         intent = agent.choose_intent(character, sample_state, turn=1, recent_events=[])
 
         assert isinstance(intent, Intent)
-        assert intent.action in ["investigate", "challenge", "ally", "conceal", "explore", "cultivate"]
+        assert intent.action in [
+            "investigate",
+            "challenge",
+            "ally",
+            "conceal",
+            "explore",
+            "cultivate",
+        ]
         assert intent.actor == "Hero"
 
     def test_llm_agent_falls_back_on_error(self, mock_llm_client, sample_state):
@@ -236,7 +241,14 @@ class TestLLMCharacterAgent:
         intent = agent.choose_intent(character, sample_state, turn=1, recent_events=[])
 
         assert isinstance(intent, Intent)
-        assert intent.action in ["investigate", "challenge", "ally", "conceal", "explore", "cultivate"]
+        assert intent.action in [
+            "investigate",
+            "challenge",
+            "ally",
+            "conceal",
+            "explore",
+            "cultivate",
+        ]
 
     def test_llm_agent_normalizes_invalid_action(self, mock_llm_client, sample_state):
         """Test that LLM agent handles invalid action from LLM."""
@@ -307,9 +319,7 @@ class TestLLMDramaDirector:
             director_state=DirectorState(mode="hybrid"),
         )
 
-    def test_llm_director_returns_injection_when_should_inject(
-        self, mock_llm_client, sample_state
-    ):
+    def test_llm_director_returns_injection_when_should_inject(self, mock_llm_client, sample_state):
         """Test that LLM director returns event when should_inject is true."""
         mock_llm_client.chat_json.return_value = {
             "should_inject": True,
@@ -335,9 +345,7 @@ class TestLLMDramaDirector:
         assert event.title == "秘境异动"
         assert "外部事件" in event.tags
 
-    def test_llm_director_returns_none_when_no_inject(
-        self, mock_llm_client, sample_state
-    ):
+    def test_llm_director_returns_none_when_no_inject(self, mock_llm_client, sample_state):
         """Test that LLM director returns None when should_inject is false."""
         mock_llm_client.chat_json.return_value = {
             "should_inject": False,
@@ -359,9 +367,7 @@ class TestLLMDramaDirector:
 
         assert event is None
 
-    def test_llm_director_falls_back_on_error(
-        self, mock_llm_client, sample_state
-    ):
+    def test_llm_director_falls_back_on_error(self, mock_llm_client, sample_state):
         """Test that LLM director falls back on error."""
         mock_llm_client.chat_json.side_effect = Exception("API Error")
 
@@ -479,9 +485,7 @@ class TestLLMNovelist:
             )
         ]
 
-        chapter = novelist.build_chapter(
-            chapter_number=1, events=events, state=sample_state
-        )
+        chapter = novelist.build_chapter(chapter_number=1, events=events, state=sample_state)
 
         assert isinstance(chapter, str)
         assert len(chapter) > 0

@@ -18,7 +18,9 @@ class RuleDramaDirector:
         recent_events: list[EventRecord],
         state: StoryState,
     ) -> EventRecord | None:
-        recent_conflicts = sum(1 for event in recent_events[-4:] if "冲突" in event.tags or "升级" in event.tags)
+        recent_conflicts = sum(
+            1 for event in recent_events[-4:] if "冲突" in event.tags or "升级" in event.tags
+        )
         if self._should_push_outline(turn, state, recent_events):
             return self._inject_outline_beat(turn, state)
         if recent_conflicts == 0 or turn in {4, 8, 12}:
@@ -35,7 +37,9 @@ class RuleDramaDirector:
             return False
         if state.director_state.next_pending_beat(turn) is None:
             return False
-        recent_progress = any("关系弧" in event.tags or "外部事件" in event.tags for event in recent_events[-3:])
+        recent_progress = any(
+            "关系弧" in event.tags or "外部事件" in event.tags for event in recent_events[-3:]
+        )
         return turn in {3, 6, 9, 12} or not recent_progress
 
     def _inject_outline_beat(self, turn: int, state: StoryState) -> EventRecord | None:
@@ -227,7 +231,11 @@ class LLMDramaDirector:
         question = str(payload.get("question", "")).strip()
         tag = str(payload.get("tag", "")).strip() or "异动"
         raw_location = payload.get("location")
-        location = raw_location if isinstance(raw_location, str) and raw_location in state.locations else self.rng.choice(state.locations)
+        location = (
+            raw_location
+            if isinstance(raw_location, str) and raw_location in state.locations
+            else self.rng.choice(state.locations)
+        )
 
         if not title or not summary or not question:
             return self.fallback_director.maybe_inject(turn, recent_events, state)
@@ -272,9 +280,7 @@ class LLMDramaDirector:
 
     def _is_on_cooldown(self, turn: int, recent_events: list[EventRecord]) -> bool:
         recent_external_turns = [
-            event.turn
-            for event in recent_events[-4:]
-            if "外部事件" in event.tags
+            event.turn for event in recent_events[-4:] if "外部事件" in event.tags
         ]
         if not recent_external_turns:
             return False
@@ -291,9 +297,7 @@ class LLMDramaDirector:
         if normalized in used_titles:
             return True
         recent_titles = [
-            event.title.replace(" ", "")
-            for event in recent_events[-6:]
-            if "外部事件" in event.tags
+            event.title.replace(" ", "") for event in recent_events[-6:] if "外部事件" in event.tags
         ]
         if normalized in recent_titles:
             return True

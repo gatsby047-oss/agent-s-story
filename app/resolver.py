@@ -10,7 +10,9 @@ class WorldResolver:
     def __init__(self, rng: Random) -> None:
         self.rng = rng
 
-    def resolve_turn(self, turn: int, intents: list[Intent], state: StoryState) -> list[EventRecord]:
+    def resolve_turn(
+        self, turn: int, intents: list[Intent], state: StoryState
+    ) -> list[EventRecord]:
         events: list[EventRecord] = []
         for intent in intents:
             actor = state.characters[intent.actor]
@@ -90,7 +92,11 @@ class WorldResolver:
             location=location,
             summary=summary,
             effects={
-                "relationships": [self._relationship_change(actor.name, target.name, suspicion_delta=1)] if target else [],
+                "relationships": (
+                    [self._relationship_change(actor.name, target.name, suspicion_delta=1)]
+                    if target
+                    else []
+                ),
                 "world_flags": [hook],
             },
             secrets_revealed=[],
@@ -157,7 +163,9 @@ class WorldResolver:
                 "relationships": [
                     self._relationship_change(actor.name, opponent, hostility_delta=2),
                     self._relationship_change(actor.name, opponent, fear_delta=1, jealousy_delta=1),
-                    self._relationship_change(opponent, actor.name, hostility_delta=1, fear_delta=2),
+                    self._relationship_change(
+                        opponent, actor.name, hostility_delta=1, fear_delta=2
+                    ),
                 ],
                 "world_flags": [f"{location}的紧张气氛迅速蔓延"],
             },
@@ -459,7 +467,9 @@ class WorldResolver:
             memory_type=memory_type,
             valence=valence,
         )
-        resolved_importance = self._adjust_importance_by_intensity(importance, resolved_intensity, memory_type)
+        resolved_importance = self._adjust_importance_by_intensity(
+            importance, resolved_intensity, memory_type
+        )
         memory = MemoryEntry(
             layer="short",
             memory_type=memory_type,

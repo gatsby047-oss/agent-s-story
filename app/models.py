@@ -281,7 +281,9 @@ class CharacterProfile:
         self.short_term_memories = self._merge_memories(self.short_term_memories + [memory])[-10:]
         if memory.should_be_long_term():
             promoted = replace(memory, layer="long")
-            self.long_term_memories = self._merge_memories(self.long_term_memories + [promoted])[-12:]
+            self.long_term_memories = self._merge_memories(self.long_term_memories + [promoted])[
+                -12:
+            ]
 
     def ranked_memories(self, current_turn: int | None = None, limit: int = 5) -> list[MemoryEntry]:
         combined = self._merge_memories(self.long_term_memories + self.short_term_memories)
@@ -301,8 +303,12 @@ class CharacterProfile:
     def reinforce_memories(self, current_turn: int, limit: int = 4) -> list[MemoryEntry]:
         selected = self.ranked_memories(current_turn=current_turn, limit=limit)
         selected_keys = {(memory.memory_type, memory.content) for memory in selected}
-        self.short_term_memories = self._reinforce_selected(self.short_term_memories, selected_keys, current_turn)
-        self.long_term_memories = self._reinforce_selected(self.long_term_memories, selected_keys, current_turn)
+        self.short_term_memories = self._reinforce_selected(
+            self.short_term_memories, selected_keys, current_turn
+        )
+        self.long_term_memories = self._reinforce_selected(
+            self.long_term_memories, selected_keys, current_turn
+        )
         self._normalize_memory_layers()
         return self.ranked_memories(current_turn=current_turn, limit=limit)
 
@@ -332,7 +338,11 @@ class CharacterProfile:
 
         trust_anchor_relation = self._best_relation(
             relationships,
-            lambda item: item.trust + item.closeness + item.utility + item.admiration - item.suspicion,
+            lambda item: item.trust
+            + item.closeness
+            + item.utility
+            + item.admiration
+            - item.suspicion,
             threshold=2,
         )
         rivalry_anchor_relation = self._best_relation(
@@ -342,20 +352,21 @@ class CharacterProfile:
         )
 
         humiliations = [
-            memory for memory in memories
-            if memory.emotion in {"屈辱", "压迫"} or (memory.valence <= -3 and "冲突" in memory.tags)
+            memory
+            for memory in memories
+            if memory.emotion in {"屈辱", "压迫"}
+            or (memory.valence <= -3 and "冲突" in memory.tags)
         ]
         bond_memories = [
-            memory for memory in memories
+            memory
+            for memory in memories
             if memory.memory_type == "relationship" and memory.valence >= 3
         ]
         secret_pressure = [
-            memory for memory in memories
-            if memory.memory_type == "secret" or "秘密" in memory.tags
+            memory for memory in memories if memory.memory_type == "secret" or "秘密" in memory.tags
         ]
         opportunity_memories = [
-            memory for memory in memories
-            if "机缘" in memory.tags or "探索" in memory.tags
+            memory for memory in memories if "机缘" in memory.tags or "探索" in memory.tags
         ]
 
         stage = "谨慎观望期"
@@ -375,13 +386,17 @@ class CharacterProfile:
             pressure = "压力上来时更愿意保护少数可信的人。"
             biases["ally"] += 3
             biases["investigate"] += 1
-        elif (len(humiliations) >= 2 or self.emotion_state.anger >= 68) and rivalry_anchor_relation is not None:
+        elif (
+            len(humiliations) >= 2 or self.emotion_state.anger >= 68
+        ) and rivalry_anchor_relation is not None:
             stage = "锋芒反击期"
             impulse = f"想把积累的羞辱和怒意还给{rivalry_anchor_relation.to_name}。"
             pressure = "遇到压迫时更容易主动碰撞。"
             biases["challenge"] += 3
             biases["investigate"] += 1
-        elif opportunity_memories and (self.emotion_state.joy >= 48 or self.emotion_state.hope >= 52):
+        elif opportunity_memories and (
+            self.emotion_state.joy >= 48 or self.emotion_state.hope >= 52
+        ):
             stage = "逐机冒险期"
             impulse = "想抢在众人之前摸到新的机缘。"
             pressure = "会为了先手优势承担更多风险。"
@@ -420,10 +435,7 @@ class CharacterProfile:
         memories = self.ranked_memories(current_turn=current_turn, limit=10)
         for relation in relationships:
             previous_stage = relation.stage
-            related_memories = [
-                memory for memory in memories
-                if relation.to_name in memory.actors
-            ]
+            related_memories = [memory for memory in memories if relation.to_name in memory.actors]
             stage = self._derive_relationship_stage(relation)
             tags = self._derive_relationship_tags(relation, related_memories, current_turn)
             relation.stage = stage
@@ -492,7 +504,9 @@ class CharacterProfile:
             item = replace(memory)
             age = max(0, current_turn - item.turn)
             unrecalled_turns = (
-                age if item.last_recalled_turn is None else max(0, current_turn - item.last_recalled_turn)
+                age
+                if item.last_recalled_turn is None
+                else max(0, current_turn - item.last_recalled_turn)
             )
             if allow_fading and age >= 3 and unrecalled_turns >= 2 and item.importance > 1:
                 item.importance -= 1
@@ -518,7 +532,8 @@ class CharacterProfile:
         self.long_term_memories = self._merge_memories(self.long_term_memories + promoted)
         long_keys = {(memory.memory_type, memory.content) for memory in self.long_term_memories}
         self.short_term_memories = [
-            memory for memory in self._merge_memories(short_candidates)
+            memory
+            for memory in self._merge_memories(short_candidates)
             if (memory.memory_type, memory.content) not in long_keys
         ][-10:]
         self.long_term_memories = self._merge_memories(self.long_term_memories)[-12:]
@@ -712,8 +727,12 @@ class StoryState:
     def to_snapshot(self) -> dict[str, Any]:
         return {
             "world": self.world.to_dict(),
-            "characters": {name: character.to_dict() for name, character in self.characters.items()},
-            "relationships": [relationship.to_dict() for relationship in self.relationships.values()],
+            "characters": {
+                name: character.to_dict() for name, character in self.characters.items()
+            },
+            "relationships": [
+                relationship.to_dict() for relationship in self.relationships.values()
+            ],
             "locations": self.locations,
             "chapter_style": self.chapter_style,
             "meta": self.meta,

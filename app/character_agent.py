@@ -4,7 +4,7 @@ from collections.abc import Callable
 from random import Random
 
 from app.llm_client import OpenAICompatibleLLMClient
-from app.models import CharacterProfile, EventRecord, Intent, StoryState
+from app.models import CharacterProfile, EventRecord, Intent, Relationship, StoryState
 from app.prompts import ALLOWED_ACTIONS, build_character_prompts
 
 VALID_RISK_LEVELS = {"低", "中", "高"}
@@ -103,7 +103,9 @@ class RuleCharacterAgent:
             f"{snippets.get(action, '他正顺势做出新的尝试')}{target_text}。"
         )
 
-    def _build_inner_focus(self, character: CharacterProfile, action: str, target: str | None) -> str:
+    def _build_inner_focus(
+        self, character: CharacterProfile, action: str, target: str | None
+    ) -> str:
         if action == "ally" and target:
             return f"与{target}的合作能否变成真正筹码"
         if action == "challenge" and target:
@@ -130,7 +132,9 @@ class RuleCharacterAgent:
             return "冷静警觉"
         return "表面平静，心里在盘算"
 
-    def _build_inner_thought(self, character: CharacterProfile, action: str, target: str | None) -> str:
+    def _build_inner_thought(
+        self, character: CharacterProfile, action: str, target: str | None
+    ) -> str:
         memory = character.ranked_memories(current_turn=None, limit=1)
         memory_hint = ""
         if memory:
@@ -157,7 +161,9 @@ class RuleCharacterAgent:
 
         return f"{main}{memory_hint}".strip()
 
-    def _build_contradiction(self, character: CharacterProfile, action: str, target: str | None) -> str:
+    def _build_contradiction(
+        self, character: CharacterProfile, action: str, target: str | None
+    ) -> str:
         if action == "ally" and target and character.growth_state.rivalry_anchor == target:
             return f"他明知{target}危险，却又不得不借对方的力。"
         if action == "ally" and character.biases:
@@ -210,7 +216,9 @@ class RuleCharacterAgent:
         for action, score in ordered:
             if score <= 0:
                 return None
-            if action == "challenge" and not (hostile_target or character.growth_state.rivalry_anchor):
+            if action == "challenge" and not (
+                hostile_target or character.growth_state.rivalry_anchor
+            ):
                 continue
             if action == "ally" and not (trusted_target or character.growth_state.trust_anchor):
                 continue
@@ -239,7 +247,7 @@ class RuleCharacterAgent:
             return trusted_target or self._pick_other_character(state, character.name)
         return hostile_target or trusted_target or self._pick_other_character(state, character.name)
 
-    def _pick_hostile_target(self, relations: list) -> str | None:
+    def _pick_hostile_target(self, relations: list[Relationship]) -> str | None:
         if not relations:
             return None
         ordered = sorted(relations, key=lambda item: (item.hostility, item.suspicion), reverse=True)
@@ -247,7 +255,7 @@ class RuleCharacterAgent:
             return ordered[0].to_name
         return None
 
-    def _pick_trusted_target(self, relations: list) -> str | None:
+    def _pick_trusted_target(self, relations: list[Relationship]) -> str | None:
         trusted = sorted(relations, key=lambda item: (item.trust, item.dependency), reverse=True)
         if trusted and (trusted[0].trust > 0 or trusted[0].dependency > 0):
             return trusted[0].to_name
@@ -315,7 +323,9 @@ class LLMCharacterAgent:
             )
             payload_action = str(payload.get("action", "")).strip()
             if self._should_diversify(character, payload_action):
-                payload["action"] = self._select_alternative_action(character, state, payload_action)
+                payload["action"] = self._select_alternative_action(
+                    character, state, payload_action
+                )
             self._trace(
                 {
                     "component": "character",
@@ -372,17 +382,25 @@ class LLMCharacterAgent:
             target=target,
             reason=reason,
             risk_level=risk_level,
-            inner_focus=str(payload.get("inner_focus", "")).strip() or self.fallback_agent._build_inner_focus(character, action, target),
-            emotional_tone=str(payload.get("emotional_tone", "")).strip() or self.fallback_agent._build_emotional_tone(character, action),
-            inner_thought=str(payload.get("inner_thought", "")).strip() or self.fallback_agent._build_inner_thought(character, action, target),
-            contradiction=str(payload.get("contradiction", "")).strip() or self.fallback_agent._build_contradiction(character, action, target),
+            inner_focus=str(payload.get("inner_focus", "")).strip()
+            or self.fallback_agent._build_inner_focus(character, action, target),
+            emotional_tone=str(payload.get("emotional_tone", "")).strip()
+            or self.fallback_agent._build_emotional_tone(character, action),
+            inner_thought=str(payload.get("inner_thought", "")).strip()
+            or self.fallback_agent._build_inner_thought(character, action, target),
+            contradiction=str(payload.get("contradiction", "")).strip()
+            or self.fallback_agent._build_contradiction(character, action, target),
         )
 
     def _should_diversify(self, character: CharacterProfile, action: str) -> bool:
         recent = character.action_history[-2:]
         if len(recent) < 2:
             return False
-        return recent[0] == action and recent[1] == action and action in {"ally", "investigate", "cultivate"}
+        return (
+            recent[0] == action
+            and recent[1] == action
+            and action in {"ally", "investigate", "cultivate"}
+        )
 
     def _select_alternative_action(
         self,
@@ -397,7 +415,9 @@ class LLMCharacterAgent:
         ]
         hostile_target = self.fallback_agent._pick_hostile_target(recent)
         trusted_target = self.fallback_agent._pick_trusted_target(recent)
-        return self.fallback_agent._diversify_action(character, action, state, hostile_target, trusted_target)
+        return self.fallback_agent._diversify_action(
+            character, action, state, hostile_target, trusted_target
+        )
 
     def _trace(self, payload: dict) -> None:
         if self.trace_callback is not None:

@@ -60,8 +60,12 @@ def load_scenario_payload(payload: dict) -> StoryState:
         item.setdefault("biases", [])
         item.setdefault("growth_notes", [])
         item["emotion_state"] = EmotionState(**emotion_payload)
-        item["short_term_memories"] = [_memory_from_payload(memory, "short") for memory in short_term_payload]
-        item["long_term_memories"] = [_memory_from_payload(memory, "long") for memory in long_term_payload]
+        item["short_term_memories"] = [
+            _memory_from_payload(memory, "short") for memory in short_term_payload
+        ]
+        item["long_term_memories"] = [
+            _memory_from_payload(memory, "long") for memory in long_term_payload
+        ]
         item["growth_state"] = GrowthState(**growth_payload) if growth_payload else GrowthState()
         item["inner_thoughts"] = [InnerThought(**thought) for thought in inner_thoughts_payload]
         character = CharacterProfile(**item)
@@ -124,7 +128,9 @@ def apply_director_overrides(
         payload = json.loads(outline_path.read_text(encoding="utf-8"))
 
     if payload is not None:
-        state.director_state = _director_state_from_payload(payload, base_state=state.director_state)
+        state.director_state = _director_state_from_payload(
+            payload, base_state=state.director_state
+        )
     if director_mode:
         state.director_state.mode = director_mode
     if guiding_question:
@@ -136,23 +142,29 @@ def apply_director_overrides(
 
 def _memory_from_payload(payload: dict, default_layer: str) -> MemoryEntry:
     item = dict(payload)
+    memory_type = str(item.get("type") or item.get("memory_type") or "event")
     return MemoryEntry(
         layer=item.get("layer", default_layer),
-        memory_type=item.get("type", item.get("memory_type", "event")),
+        memory_type=memory_type,
         content=item["content"],
         importance=item.get("importance", 5),
         emotion=item.get("emotion", "复杂"),
         actors=item.get("actors", []),
         turn=item.get("turn", 0),
         valence=item.get("valence", 0),
-        emotional_intensity=item.get("emotional_intensity", min(10, max(1, item.get("importance", 5) + abs(item.get("valence", 0)) // 2))),
+        emotional_intensity=item.get(
+            "emotional_intensity",
+            min(10, max(1, item.get("importance", 5) + abs(item.get("valence", 0)) // 2)),
+        ),
         times_recalled=item.get("times_recalled", 0),
         last_recalled_turn=item.get("last_recalled_turn"),
         tags=item.get("tags", []),
     )
 
 
-def _director_state_from_payload(payload: dict, base_state: DirectorState | None = None) -> DirectorState:
+def _director_state_from_payload(
+    payload: dict, base_state: DirectorState | None = None
+) -> DirectorState:
     source = payload.get("director_state", payload)
     beats_payload = source.get("outline_beats", []) or []
     prior = base_state or DirectorState()

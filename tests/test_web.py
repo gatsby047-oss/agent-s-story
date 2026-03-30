@@ -1,9 +1,5 @@
 """Tests for web.py FastAPI application."""
 
-import json
-from pathlib import Path
-from typing import Any
-
 import pytest
 from fastapi.testclient import TestClient
 
@@ -137,6 +133,7 @@ class TestRunEndpoints:
         job_id = response.json()["job_id"]
 
         import time
+
         max_wait = 30
         for _ in range(max_wait):
             status_response = client.get(f"/api/run/{job_id}")
@@ -212,6 +209,7 @@ class TestRunWithPayload:
         job_id = response.json()["job_id"]
 
         import time
+
         for _ in range(20):
             status_response = client.get(f"/api/run/{job_id}")
             data = status_response.json()
@@ -283,6 +281,7 @@ class TestRunWithDirectorMode:
         job_id = response.json()["job_id"]
 
         import time
+
         for _ in range(20):
             status_response = client.get(f"/api/run/{job_id}")
             data = status_response.json()

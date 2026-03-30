@@ -329,13 +329,15 @@ def _list_scenarios() -> list[dict[str, Any]]:
         except Exception:
             data = {}
         meta = data.get("meta", {})
-        scenarios.append({
-            "path": _project_relative(path),
-            "name": path.stem,
-            "theme": meta.get("theme", ""),
-            "seed_note": meta.get("seed_note", ""),
-            "character_count": len(data.get("characters", [])),
-        })
+        scenarios.append(
+            {
+                "path": _project_relative(path),
+                "name": path.stem,
+                "theme": meta.get("theme", ""),
+                "seed_note": meta.get("seed_note", ""),
+                "character_count": len(data.get("characters", [])),
+            }
+        )
     return scenarios
 
 
@@ -356,9 +358,12 @@ def _list_recent_runs(limit: int = 8) -> list[dict[str, Any]]:
         recent.append(
             {
                 "output_dir": _project_relative(config_path.parent),
-                "updated_at": datetime.fromtimestamp(config_path.stat().st_mtime).isoformat(timespec="seconds"),
+                "updated_at": datetime.fromtimestamp(config_path.stat().st_mtime).isoformat(
+                    timespec="seconds"
+                ),
                 "scenario_path": config.get("scenario", ""),
-                "scenario_name": meta.get("theme", "") or _extract_scenario_name(config.get("scenario", "")),
+                "scenario_name": meta.get("theme", "")
+                or _extract_scenario_name(config.get("scenario", "")),
                 "turns": config.get("turns", 0),
                 "engine": config.get("engine", "rules"),
             }

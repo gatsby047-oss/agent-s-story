@@ -70,7 +70,9 @@ class RuleNovelist:
         unique_hooks = self._latest_unique_hooks(state.world.unresolved_hooks, limit=4)
         hooks = "\n".join(f"- {hook}" for hook in unique_hooks) or "- 暂无"
         director_focus = state.director_state.current_focus or "继续加深人物关系与暗线"
-        director_memory = "\n".join(f"- {note}" for note in state.director_state.memory_notes[-3:]) or "- 暂无"
+        director_memory = (
+            "\n".join(f"- {note}" for note in state.director_state.memory_notes[-3:]) or "- 暂无"
+        )
 
         return f"""# 第 {turn} 回合剧情摘要
 
@@ -99,14 +101,20 @@ class RuleNovelist:
 {director_memory}
 """
 
-    def build_chapter(self, chapter_number: int, events: list[EventRecord], state: StoryState) -> str:
+    def build_chapter(
+        self, chapter_number: int, events: list[EventRecord], state: StoryState
+    ) -> str:
         chapter_events = self._latest_unique_events(events[-10:], limit=5)
         pov = self._pick_pov(chapter_events)
         title = self._build_title(chapter_number, chapter_events)
         body = self._build_body(pov, chapter_events, state)
-        foreshadow = "\n".join(
-            f"- {hook}" for hook in self._latest_unique_hooks(state.world.unresolved_hooks, limit=3)
-        ) or "- 暂无"
+        foreshadow = (
+            "\n".join(
+                f"- {hook}"
+                for hook in self._latest_unique_hooks(state.world.unresolved_hooks, limit=3)
+            )
+            or "- 暂无"
+        )
 
         return f"""# 第{chapter_number}章 {title}
 
@@ -124,7 +132,7 @@ class RuleNovelist:
 """
 
     def _pick_pov(self, events: list[EventRecord]) -> str:
-        counter = Counter()
+        counter: Counter[str] = Counter()
         for event in events:
             for actor in event.actors:
                 if actor not in {"天道局势", "导演Agent"}:
@@ -144,7 +152,11 @@ class RuleNovelist:
     def _build_body(self, pov: str, events: list[EventRecord], state: StoryState) -> str:
         paragraphs: list[str] = []
         pov_character = state.characters.get(pov)
-        latest_thought = pov_character.latest_inner_thoughts(limit=1)[0] if pov_character and pov_character.latest_inner_thoughts(limit=1) else None
+        latest_thought = (
+            pov_character.latest_inner_thoughts(limit=1)[0]
+            if pov_character and pov_character.latest_inner_thoughts(limit=1)
+            else None
+        )
         director_focus = state.director_state.current_focus or "局势尚未真正落定"
         paragraphs.append(
             f"{state.world.world_name}的风声比往日更冷，{pov}很清楚，"
@@ -158,9 +170,7 @@ class RuleNovelist:
         else:
             paragraphs.append(f"此刻压在众人心头的一件事，是{director_focus}。")
         if latest_thought is not None:
-            paragraphs.append(
-                f"{pov}心里一直压着一个念头：{latest_thought.content}"
-            )
+            paragraphs.append(f"{pov}心里一直压着一个念头：{latest_thought.content}")
 
         reactions = [
             "这让局势的表面平衡又薄了一层。",
@@ -177,11 +187,13 @@ class RuleNovelist:
                 )
 
         if latest_thought is not None and latest_thought.contradiction:
-            paragraphs.append(
-                f"他自己也知道，{latest_thought.contradiction}"
-            )
+            paragraphs.append(f"他自己也知道，{latest_thought.contradiction}")
 
-        closing_hook = state.world.unresolved_hooks[-1] if state.world.unresolved_hooks else "真正的风暴尚未到来"
+        closing_hook = (
+            state.world.unresolved_hooks[-1]
+            if state.world.unresolved_hooks
+            else "真正的风暴尚未到来"
+        )
         if closing_hook.endswith("？"):
             paragraphs.append(
                 f"当夜色沉到最深处时，{pov}忽然意识到，眼前这些争端也许都只是外壳。"
@@ -198,7 +210,12 @@ class RuleNovelist:
         relations = sorted(
             state.relationships.values(),
             key=lambda item: (
-                item.hostility + item.suspicion + item.fear + item.jealousy + item.closeness + item.utility,
+                item.hostility
+                + item.suspicion
+                + item.fear
+                + item.jealousy
+                + item.closeness
+                + item.utility,
                 item.trust + item.admiration,
             ),
             reverse=True,
@@ -208,7 +225,11 @@ class RuleNovelist:
 
         lines = []
         for relation in relations:
-            tag_text = f"，标签 {'/'.join(relation.impression_tags[:3])}" if relation.impression_tags else ""
+            tag_text = (
+                f"，标签 {'/'.join(relation.impression_tags[:3])}"
+                if relation.impression_tags
+                else ""
+            )
             lines.append(
                 f"- {relation.from_name} -> {relation.to_name}："
                 f"{relation.stage}，信任 {relation.trust}，亲近 {relation.closeness}，敌意 {relation.hostility}，"
@@ -245,7 +266,7 @@ class RuleNovelist:
         prefixes = ["重点写出", "重点描写", "需要写出", "重点表现"]
         for prefix in prefixes:
             if cleaned.startswith(prefix):
-                return cleaned[len(prefix):]
+                return cleaned[len(prefix) :]
         return cleaned
 
 
@@ -326,7 +347,9 @@ class LLMNovelist:
             )
             return self.fallback_novelist.build_summary(turn, events, state)
 
-    def build_chapter(self, chapter_number: int, events: list[EventRecord], state: StoryState) -> str:
+    def build_chapter(
+        self, chapter_number: int, events: list[EventRecord], state: StoryState
+    ) -> str:
         """
         使用 LLM 生成章节草稿。
 

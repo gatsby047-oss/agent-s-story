@@ -1,7 +1,6 @@
 """Pytest configuration and shared fixtures."""
 
 
-
 def pytest_configure(config):
     """Configure pytest."""
     config.addinivalue_line("markers", "slow: marks tests as slow")

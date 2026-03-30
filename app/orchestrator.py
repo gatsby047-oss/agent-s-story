@@ -40,10 +40,10 @@ from typing import TYPE_CHECKING, Any
 from app.models import EventRecord, InnerThought, Intent, StoryState
 
 if TYPE_CHECKING:
-    from app.character_agent import CharacterAgent
-    from app.director import DramaDirector
+    from app.character_agent import LLMCharacterAgent, RuleCharacterAgent
+    from app.director import LLMDramaDirector, RuleDramaDirector
     from app.llm_client import OpenAICompatibleLLMClient
-    from app.novelist import Novelist
+    from app.novelist import LLMNovelist, RuleNovelist
     from app.resolver import WorldResolver
 
 logger = logging.getLogger(__name__)
@@ -119,20 +119,20 @@ class StoryOrchestrator:
 
         self.historian = Historian(output_dir)
         trace_callback = self.historian.append_trace_event if engine == "llm" else None
-        self.character_agent: CharacterAgent = create_character_agent(
+        self.character_agent: RuleCharacterAgent | LLMCharacterAgent = create_character_agent(
             engine=engine,
             rng=self.rng,
             llm_client=llm_client,
             trace_callback=trace_callback,
         )
         self.resolver: WorldResolver = WorldResolver(self.rng)
-        self.director: DramaDirector = create_drama_director(
+        self.director: RuleDramaDirector | LLMDramaDirector = create_drama_director(
             engine=engine,
             rng=self.rng,
             llm_client=llm_client,
             trace_callback=trace_callback,
         )
-        self.novelist: Novelist = create_novelist(
+        self.novelist: RuleNovelist | LLMNovelist = create_novelist(
             engine=engine,
             llm_client=llm_client,
             trace_callback=trace_callback,
@@ -203,7 +203,9 @@ class StoryOrchestrator:
             if relation_arc_events:
                 turn_events.extend(relation_arc_events)
                 all_events.extend(relation_arc_events)
-                self._progress(f"[Turn {turn}/{turns}] 关系弧新增 {len(relation_arc_events)} 条转折事件")
+                self._progress(
+                    f"[Turn {turn}/{turns}] 关系弧新增 {len(relation_arc_events)} 条转折事件"
+                )
             state.director_state.record_turn(turn, turn_events, state.world)
             self.historian.append_events(turn_events)
             self.historian.write_state(state)
@@ -302,7 +304,9 @@ class StoryOrchestrator:
             intents.append(intent)
         return intents
 
-    def _refresh_character_minds(self, state: StoryState, turn: int, prepare_decision: bool) -> None:
+    def _refresh_character_minds(
+        self, state: StoryState, turn: int, prepare_decision: bool
+    ) -> None:
         """刷新所有角色的心理状态。"""
         for character in state.characters.values():
             self._refresh_character_mind(character, state, turn, prepare_decision=prepare_decision)
@@ -329,7 +333,7 @@ class StoryOrchestrator:
     def _build_relationship_arc_events(self, state: StoryState, turn: int) -> list[EventRecord]:
         """构建关系弧变化事件。"""
         arc_events: list[EventRecord] = []
-        seen_pairs: set[tuple[str, str, str]] = set()
+        seen_pairs: set[tuple[str, ...]] = set()
         for relation in state.relationships.values():
             recent_arcs = [arc for arc in relation.arc_history if arc.turn == turn]
             for arc in recent_arcs:
@@ -340,7 +344,11 @@ class StoryOrchestrator:
                 counterpart_arc = None
                 if counterpart is not None:
                     counterpart_arc = next(
-                        (item for item in counterpart.arc_history if item.turn == turn and item.to_stage == arc.to_stage),
+                        (
+                            item
+                            for item in counterpart.arc_history
+                            if item.turn == turn and item.to_stage == arc.to_stage
+                        ),
                         None,
                     )
                 event = self._relationship_arc_to_event(arc, counterpart_arc)
@@ -352,7 +360,11 @@ class StoryOrchestrator:
         """将关系弧转换为事件记录。"""
         pair = [arc.from_name, arc.to_name]
         if counterpart_arc is not None:
-            pair = list(dict.fromkeys([arc.from_name, arc.to_name, counterpart_arc.from_name, counterpart_arc.to_name]))
+            pair = list(
+                dict.fromkeys(
+                    [arc.from_name, arc.to_name, counterpart_arc.from_name, counterpart_arc.to_name]
+                )
+            )
 
         if arc.to_stage == "稳固盟友":
             title = "同盟关系定型"
@@ -371,7 +383,9 @@ class StoryOrchestrator:
             question = "下一次正面对上时，谁会先逼出对方真正的底牌？"
         elif arc.to_stage == "暗中提防":
             title = "疑心开始成形"
-            summary = f"{arc.from_name}对{arc.to_name}的警惕不再只是直觉，而开始变成持续存在的提防。"
+            summary = (
+                f"{arc.from_name}对{arc.to_name}的警惕不再只是直觉，而开始变成持续存在的提防。"
+            )
             tags = ["关系弧", "怀疑"]
             question = "这份提防会让他先一步避险，还是错过真正的盟友？"
         else:

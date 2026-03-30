@@ -1,17 +1,25 @@
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import subprocess
+from collections.abc import Mapping
 from dataclasses import dataclass
 from shutil import which
-from typing import Any
+from typing import Any, cast
 from urllib import error, request
 
-try:
-    from openai import OpenAI
-except ImportError:
-    OpenAI = None
+
+def _load_openai_client_factory() -> Any | None:
+    try:
+        openai_module = importlib.import_module("openai")
+    except ImportError:
+        return None
+    return getattr(openai_module, "OpenAI", None)
+
+
+OPENAI_CLIENT_FACTORY = _load_openai_client_factory()
 
 
 BAILIAN_COMPATIBLE_BASE_URLS = {
@@ -59,10 +67,12 @@ class OpenAICompatibleLLMClient:
         api_key: str | None = None,
         api_key_env: str | None = None,
         base_url: str | None = None,
-        task_model_overrides: dict[str, str] | None = None,
+        task_model_overrides: Mapping[str, str | None] | None = None,
         timeout_seconds: int = 90,
     ) -> OpenAICompatibleLLMClient:
-        resolved_provider = (provider or os.getenv("STORY_LLM_PROVIDER") or "openai").strip().lower()
+        resolved_provider = (
+            (provider or os.getenv("STORY_LLM_PROVIDER") or "openai").strip().lower()
+        )
         if resolved_provider not in {"openai", "bailian"}:
             raise ValueError(
                 f"不支持的 provider: {resolved_provider}。当前仅支持 openai 和 bailian。"
@@ -88,9 +98,7 @@ class OpenAICompatibleLLMClient:
                 "LLM 模式需要模型名称。请设置 STORY_LLM_MODEL，或为各任务设置 STORY_LLM_MODEL_CHARACTER / DIRECTOR / SUMMARY / CHAPTER。"
             )
         if not resolved_api_key:
-            raise ValueError(
-                f"LLM 模式需要 API Key。请设置 {resolved_api_key_env}。"
-            )
+            raise ValueError(f"LLM 模式需要 API Key。请设置 {resolved_api_key_env}。")
 
         return cls(
             LLMClientConfig(
@@ -101,7 +109,7 @@ class OpenAICompatibleLLMClient:
                 base_url=resolved_base_url,
                 api_key_env=resolved_api_key_env,
                 region=resolved_region if resolved_provider == "bailian" else None,
-                transport="openai_sdk" if OpenAI is not None else "urllib",
+                transport="openai_sdk" if OPENAI_CLIENT_FACTORY is not None else "urllib",
                 timeout_seconds=timeout_seconds,
             )
         )
@@ -173,7 +181,10 @@ class OpenAICompatibleLLMClient:
             temperature=payload.get("temperature", 0.8),
         )
         self.last_transport_used = "openai_sdk"
-        return response.model_dump()
+        response_payload = response.model_dump()
+        if not isinstance(response_payload, dict):
+            raise ValueError("OpenAI SDK 响应格式不正确。")
+        return cast(dict[str, Any], response_payload)
 
     def _post_json_via_urllib(self, payload: dict[str, Any]) -> dict[str, Any]:
         base_url = self.config.base_url.rstrip("/")
@@ -193,7 +204,10 @@ class OpenAICompatibleLLMClient:
         try:
             with request.urlopen(http_request, timeout=self.config.timeout_seconds) as response:
                 self.last_transport_used = "urllib"
-                return json.loads(response.read().decode("utf-8"))
+                response_payload = json.loads(response.read().decode("utf-8"))
+                if not isinstance(response_payload, dict):
+                    raise ValueError("LLM HTTP 响应不是 JSON 对象。")
+                return cast(dict[str, Any], response_payload)
         except error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
             raise RuntimeError(f"LLM 请求失败，HTTP {exc.code}: {detail}") from exc
@@ -244,7 +258,10 @@ class OpenAICompatibleLLMClient:
             raise RuntimeError(f"LLM 请求失败，HTTP {status_code}: {response_text}")
 
         self.last_transport_used = "curl"
-        return json.loads(response_text)
+        response_payload = json.loads(response_text)
+        if not isinstance(response_payload, dict):
+            raise ValueError("LLM curl 响应不是 JSON 对象。")
+        return cast(dict[str, Any], response_payload)
 
     def _extract_text(self, payload: dict[str, Any]) -> str:
         choices = payload.get("choices") or []
@@ -324,10 +341,10 @@ class OpenAICompatibleLLMClient:
             "reply": reply,
         }
 
-    def _build_sdk_client(self):
-        if OpenAI is None:
+    def _build_sdk_client(self) -> Any | None:
+        if OPENAI_CLIENT_FACTORY is None:
             return None
-        return OpenAI(
+        return OPENAI_CLIENT_FACTORY(
             api_key=self.config.api_key,
             base_url=self.config.base_url,
             timeout=self.config.timeout_seconds,
@@ -380,7 +397,7 @@ def _default_base_url(provider: str, region: str) -> str:
 def _resolve_task_models(
     provider: str,
     default_model: str | None,
-    task_model_overrides: dict[str, str],
+    task_model_overrides: Mapping[str, str | None] | None,
 ) -> dict[str, str]:
     task_models = dict(TASK_DEFAULT_MODELS.get(provider, {}))
     env_mapping = {
@@ -394,9 +411,10 @@ def _resolve_task_models(
         if env_value:
             task_models[task] = env_value
 
-    for task, model_name in task_model_overrides.items():
-        if model_name:
-            task_models[task] = model_name
+    if task_model_overrides is not None:
+        for task, model_name in task_model_overrides.items():
+            if model_name:
+                task_models[task] = model_name
 
     if default_model:
         task_models.setdefault("character", default_model)
