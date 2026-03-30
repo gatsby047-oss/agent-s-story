@@ -69,6 +69,8 @@ data/*
 output/
 logs/
 *.log
+.codex-runtime/
+Microsoft/Windows/PowerShell/
 
 # LLM API keys (never commit these)
 *.key

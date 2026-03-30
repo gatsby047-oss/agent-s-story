@@ -16,14 +16,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # 复制项目文件
-COPY pyproject.toml ./
+COPY pyproject.toml README.md LICENSE ./
 COPY app ./app
 COPY ui ./ui
 COPY scenarios ./scenarios
+COPY app_server.py ./
 COPY main.py ./
 
 # 安装 Python 依赖
-RUN pip install --no-cache-dir -e .
+RUN pip install --no-cache-dir .
 
 # 暴露端口
 EXPOSE 8000

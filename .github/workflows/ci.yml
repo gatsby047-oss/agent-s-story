@@ -75,11 +75,40 @@ jobs:
           files: ./coverage.xml
           fail_ci_if_error: false
 
+  release-gates:
+    name: Release Gates
+    runs-on: ubuntu-latest
+    needs: [lint-and-type-check, test]
+    outputs:
+      docker_enabled: ${{ steps.flags.outputs.docker_enabled }}
+      render_enabled: ${{ steps.flags.outputs.render_enabled }}
+    steps:
+      - name: Compute release flags
+        id: flags
+        shell: bash
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          if [[ -n "$DOCKERHUB_USERNAME" && -n "$DOCKERHUB_TOKEN" ]]; then
+            echo "docker_enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docker_enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [[ -n "$RENDER_SERVICE_ID" && -n "$RENDER_API_KEY" ]]; then
+            echo "render_enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "render_enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     name: Build Docker Image
     runs-on: ubuntu-latest
-    needs: [lint-and-type-check, test]
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    needs: [release-gates]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && needs.release-gates.outputs.docker_enabled == 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -107,8 +136,8 @@ jobs:
   deploy:
     name: Deploy to Render
     runs-on: ubuntu-latest
-    needs: [lint-and-type-check, test]
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    needs: [release-gates]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && needs.release-gates.outputs.render_enabled == 'true'
     steps:
       - name: Trigger Render Deploy
         run: |

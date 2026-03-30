@@ -262,8 +262,8 @@ python -m mypy app
 - black / isort 检查
 - mypy
 - pytest
-- Docker build
-- Render deploy 触发
+- Docker build & push（仅在配置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN` 后启用）
+- Render deploy 触发（仅在配置 `RENDER_SERVICE_ID` 和 `RENDER_API_KEY` 后启用）
 
 ## API 概览
 
