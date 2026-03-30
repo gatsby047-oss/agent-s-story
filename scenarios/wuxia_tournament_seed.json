@@ -1,0 +1,121 @@
+{
+  "world": {
+    "world_name": "青云镇",
+    "phase": "春祭前夕",
+    "time_tick": 0,
+    "public_events": [
+      "三年一度的春祭武会比试即将开始"
+    ],
+    "hidden_threads": [
+      "镇外流寇与城内某商号暗中勾连"
+    ],
+    "rules": {
+      "realm_order": ["凡人", "入门", "小成"],
+      "forbidden_actions": ["武会期间禁止暗算伤人"]
+    },
+    "drama_score": 0,
+    "unresolved_hooks": [
+      "谁将成为今年武会黑马？"
+    ]
+  },
+  "characters": [
+    {
+      "name": "陈小六",
+      "identity": "铁匠铺学徒",
+      "realm": "凡人",
+      "personality": ["倔强", "善良"],
+      "desire": "在武会上证明自己不是废物",
+      "fear": "一辈子被困在铁匠铺里",
+      "bottom_line": "不伤害无辜之人",
+      "secret": "身怀异种经脉，曾被游医断言活不过二十",
+      "current_goal": "参加春祭武会",
+      "resources": ["祖传铁块"],
+      "biases": ["不服输"],
+      "emotion_state": {"joy": 10, "anger": 15, "fear": 25, "stress": 30, "hope": 45}
+    },
+    {
+      "name": "柳如烟",
+      "identity": "武馆馆主之女",
+      "realm": "入门中期",
+      "personality": ["聪慧", "骄傲"],
+      "desire": "继承武馆，将家族发扬光大",
+      "fear": "被外来的天才压垮家族声望",
+      "bottom_line": "不能输给自己的出身",
+      "secret": "暗中收留了一个被追杀的孩子",
+      "current_goal": "赢得武会冠军",
+      "resources": ["家传剑法", "父亲人脉"],
+      "biases": ["看不起没有背景的人"],
+      "emotion_state": {"joy": 15, "anger": 8, "fear": 10, "stress": 20, "hope": 40}
+    },
+    {
+      "name": "王铁柱",
+      "identity": "镖局少镖头",
+      "realm": "入门后期",
+      "personality": ["豪爽", "重义"],
+      "desire": "继承镖局，让家人过上好日子",
+      "fear": "镖局被人吞并",
+      "bottom_line": "不背叛朋友",
+      "secret": "知道流寇与城内勾连的内幕",
+      "current_goal": "查清流寇来源",
+      "resources": ["家传刀法", "镖局关系网"],
+      "biases": ["对朋友两肋插刀"],
+      "emotion_state": {"joy": 20, "anger": 10, "fear": 15, "stress": 25, "hope": 35}
+    }
+  ],
+  "relationships": [
+    {"from": "陈小六", "to": "柳如烟", "trust": 0, "hostility": 1, "dependency": 0, "suspicion": 2, "fear": 0, "jealousy": 1, "admiration": 2, "utility": 0, "closeness": 0, "recent_impression": "出身好，但不该看不起人。"},
+    {"from": "柳如烟", "to": "陈小六", "trust": 0, "hostility": 1, "dependency": 0, "suspicion": 1, "fear": 0, "jealousy": 0, "admiration": 1, "utility": 0, "closeness": 0, "recent_impression": "有点意思，但不是威胁。"},
+    {"from": "陈小六", "to": "王铁柱", "trust": 2, "hostility": 0, "dependency": 1, "suspicion": 0, "fear": 0, "jealousy": 0, "admiration": 2, "utility": 1, "closeness": 1, "recent_impression": "是个值得交的朋友。"},
+    {"from": "王铁柱", "to": "陈小六", "trust": 2, "hostility": 0, "dependency": 0, "suspicion": 0, "fear": 0, "jealousy": 0, "admiration": 1, "utility": 1, "closeness": 1, "recent_impression": "这小子有股劲。"},
+    {"from": "柳如烟", "to": "王铁柱", "trust": 1, "hostility": 0, "dependency": 0, "suspicion": 1, "fear": 0, "jealousy": 0, "admiration": 1, "utility": 2, "closeness": 0, "recent_impression": "可以合作，但不能太近。"},
+    {"from": "王铁柱", "to": "柳如烟", "trust": 1, "hostility": 0, "dependency": 0, "suspicion": 1, "fear": 0, "jealousy": 0, "admiration": 2, "utility": 1, "closeness": 0, "recent_impression": "武馆千金，不能得罪。"}
+  ],
+  "locations": [
+    "青云镇集市",
+    "柳氏武馆",
+    "铁匠铺",
+    "镇外荒野",
+    "春祭擂台"
+  ],
+  "chapter_style": {
+    "genre": "武侠",
+    "tone": "热血、质朴、有希望",
+    "focus": "少年成长与热血对决"
+  },
+  "director_state": {
+    "mode": "hybrid",
+    "premise": "春祭武会即将开始，各怀心事的年轻人在比武场上相遇，命运的齿轮开始转动。",
+    "guiding_question": "当世俗的偏见遇上真正的实力，谁能笑到最后？",
+    "writer_brief": "写出少年意气与热血冲动，让角色的成长伴随冲突自然展开。",
+    "outline_beats": [
+      {
+        "title": "初遇擂台",
+        "guidance": "武会第一轮，陈小六意外出场，与柳如烟产生初次碰撞。",
+        "source": "outline",
+        "status": "pending",
+        "target_turn": 2,
+        "tags": ["相遇", "冲突"]
+      },
+      {
+        "title": "真相初现",
+        "guidance": "王铁柱发现流寇踪迹，线索指向武会期间。",
+        "source": "outline",
+        "status": "pending",
+        "target_turn": 5,
+        "tags": ["阴谋", "危机"]
+      },
+      {
+        "title": "并肩作战",
+        "guidance": "危机面前，三人放下成见，共同应对。",
+        "source": "outline",
+        "status": "pending",
+        "target_turn": 8,
+        "tags": ["友情", "成长"]
+      }
+    ]
+  },
+  "meta": {
+    "theme": "少年成长",
+    "seed_note": "适合入门的简化武侠场景"
+  }
+}

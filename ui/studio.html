@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasy | 创作页</title>
+    <link rel="stylesheet" href="/static/base.css" />
+    <link rel="stylesheet" href="/static/studio.css" />
+  </head>
+  <body class="studio-simple">
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-lockup">
+          <a class="brand-mark" href="/">TASY</a>
+          <div>
+            <p class="section-tag">创作</p>
+            <h1 class="site-title">创作工作台</h1>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">首页</a>
+          <a class="is-active" href="/studio">创作</a>
+          <a href="/observatory">观察</a>
+        </nav>
+        <div class="status-cluster">
+          <div class="status-chip" id="server-status">等待连接</div>
+          <p class="status-note" id="run-status-note">尚未载入创作页状态</p>
+          <label class="simple-mode-toggle" title="开启时隐藏 JSON、数值与拍点等高级项，只用文字完成设定">
+            <input type="checkbox" id="simple-mode-toggle" checked />
+            <span class="simple-mode-toggle__text">简单模式</span>
+          </label>
+        </div>
+      </header>
+
+      <main class="studio-layout">
+        <aside class="launch-rail surface">
+          <div class="section-heading">
+            <div>
+              <p class="section-tag">启动</p>
+              <h2>本轮启动</h2>
+            </div>
+          </div>
+
+          <form id="run-form" class="run-form">
+            <label>
+              <span>场景</span>
+              <select id="scenario" name="scenario" class="visually-hidden-select" tabindex="-1" aria-hidden="true"></select>
+            </label>
+            <div id="scenario-list" class="scenario-list"></div>
+
+            <label class="field-block">
+              <span>运行模式</span>
+              <div class="segmented-control">
+                <button class="segment-button is-active" type="button" data-engine-value="rules">快速试跑</button>
+                <button class="segment-button" type="button" data-engine-value="llm">真实模型</button>
+              </div>
+              <select id="engine" name="engine" class="visually-hidden-select" tabindex="-1" aria-hidden="true">
+                <option value="rules">快速试跑</option>
+                <option value="llm">真实模型</option>
+              </select>
+            </label>
+
+            <div class="editor-grid editor-grid-2">
+              <label>
+                <span>回合</span>
+                <input id="turns" name="turns" type="number" min="1" max="100" value="10" />
+              </label>
+              <label class="advanced-only">
+                <span>随机种子</span>
+                <input id="seed" name="seed" type="number" value="42" />
+              </label>
+            </div>
+
+            <div class="preset-row">
+              <button class="preset-button is-active" type="button" data-turns-value="10">10 回合</button>
+              <button class="preset-button" type="button" data-turns-value="5">5 回合</button>
+              <button class="preset-button" type="button" data-turns-value="20">20 回合</button>
+            </div>
+
+            <label class="advanced-only">
+              <span>输出目录</span>
+              <input id="output_dir" name="output_dir" type="text" placeholder="留空自动生成" />
+            </label>
+
+            <label class="advanced-only">
+              <span>本轮导演模式覆盖</span>
+              <select id="director_mode" name="director_mode">
+                <option value="">沿用编辑器设定</option>
+                <option value="hybrid">混合：大纲与自由兼顾</option>
+                <option value="outline">偏重：按大纲推进</option>
+                <option value="free">偏重：自由发挥</option>
+              </select>
+            </label>
+
+            <label>
+              <span class="label-simple">你最想追问的剧情问题（可选）</span>
+              <span class="label-advanced">运行时戏剧问题</span>
+              <input id="guiding_question" name="guiding_question" type="text" placeholder="例如：谁会先被逼出底牌？" />
+            </label>
+
+            <label>
+              <span class="label-simple">希望故事往哪边写（可选）</span>
+              <span class="label-advanced">运行时编剧提示</span>
+              <textarea id="writer_brief" name="writer_brief" rows="3" placeholder="一两句话即可，例如：多写人物试探与暗线"></textarea>
+            </label>
+
+            <label class="advanced-only">
+              <span>额外导演大纲 JSON</span>
+              <textarea id="outline_json" name="outline_json" rows="6" placeholder="可选，叠加额外运行时大纲"></textarea>
+            </label>
+
+            <div class="launch-copy">
+              <div class="launch-title" id="launch-mode-copy">当前是快速试跑模式，不需要任何 API。</div>
+              <div class="launch-note" id="launch-note-copy">如果你只是想先看剧情怎么推进，现在就可以直接启动。</div>
+            </div>
+
+            <button class="primary-button launch-button" id="run-button" type="submit">启动并前往观察页</button>
+          </form>
+
+          <section class="surface inset-panel api-panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-tag">模型服务</p>
+                <h3>联网模型</h3>
+              </div>
+              <div class="api-chip" id="api-status-chip">未配置</div>
+            </div>
+            <p class="api-status-title" id="api-status-title">当前模式无需 API</p>
+            <p class="api-status-note" id="api-status-note">选择「真实模型」后，这里会展开连接设置。</p>
+            <p class="api-last-run" id="api-last-run">尚未记录最近一次模型运行。</p>
+
+            <div class="api-body hidden" id="api-body">
+              <label class="field-block">
+                <span>模型服务</span>
+                <div class="segmented-control">
+                  <button class="segment-button is-active" type="button" data-provider-value="bailian">百炼</button>
+                  <button class="segment-button" type="button" data-provider-value="openai">OpenAI</button>
+                </div>
+                <select id="provider" name="provider" class="visually-hidden-select" tabindex="-1" aria-hidden="true">
+                  <option value="bailian">百炼</option>
+                  <option value="openai">OpenAI 兼容</option>
+                </select>
+              </label>
+
+              <label id="region-group">
+                <span>接入地域</span>
+                <select id="region" name="region">
+                  <option value="beijing">华北（北京）</option>
+                  <option value="us">美国</option>
+                  <option value="intl">国际</option>
+                </select>
+              </label>
+
+              <label>
+                <span>默认模型</span>
+                <input id="model" name="model" type="text" placeholder="例如 qwen3.5-plus" />
+              </label>
+
+              <label>
+                <span>访问密钥</span>
+                <input id="api_key" name="api_key" type="password" placeholder="仅保存在本页，刷新后需重新填写" />
+              </label>
+
+              <label>
+                <span>服务地址（可选）</span>
+                <input id="base_url" name="base_url" type="text" placeholder="一般留空即可；自建代理时填写" />
+              </label>
+
+              <div class="toolbar-row">
+                <button class="ghost-button" id="test-connection" type="button">先测一下连接</button>
+                <button class="ghost-button" id="clear-api-key" type="button">清空本次密钥</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="surface inset-panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-tag">快捷</p>
+                <h3>在此页试跑</h3>
+              </div>
+            </div>
+            <div class="quick-stack">
+              <button class="ghost-button" id="quick-run-default" type="button">直接试跑一轮</button>
+              <button class="ghost-button" id="quick-run-three-party" type="button">三人局快速试跑</button>
+              <button class="ghost-button" id="quick-run-sect-rivalry" type="button">宗门对手局快速试跑</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="workspace-stack">
+          <section class="surface">
+            <div class="section-heading">
+              <div>
+                <p class="section-tag">场景</p>
+                <h2>现成起点与历史运行</h2>
+              </div>
+              <div class="toolbar-row">
+                <button class="ghost-button" id="load-scenario-into-editor" type="button">载入到编辑器</button>
+                <button class="ghost-button advanced-only" id="load-scenario-preview" type="button">查看场景 JSON</button>
+                <button class="ghost-button" id="refresh-bootstrap" type="button">刷新最近运行</button>
+              </div>
+            </div>
+            <div class="workspace-grid workspace-grid-top">
+              <article class="inset-panel">
+                <p class="section-copy section-copy-simple">
+                  选一个现成故事开局，点「载入到编辑器」后，在下面用<strong>简单模式</strong>改几句文字即可开跑；不必看 JSON。
+                </p>
+                <p class="section-copy section-copy-advanced">
+                  不想从空白开始时，先把已有场景种子载入编辑器最省心。你可以先用模板快速起盘，再针对人物目标和关系 tension 做细调。
+                </p>
+                <div id="scenario-preview-simple" class="scenario-preview-simple">
+                  <p class="scenario-preview-simple__title">当前场景</p>
+                  <p id="scenario-preview-simple-body" class="scenario-preview-simple__body">载入场景后会显示一句话摘要。</p>
+                </div>
+                <div id="scenario-info-card" class="scenario-info-card hidden">
+                  <div class="scenario-info-card__header">
+                    <strong id="scenario-info-title">场景名</strong>
+                    <span class="badge" id="scenario-info-char-count">4 人</span>
+                  </div>
+                  <p class="scenario-info-card__hook" id="scenario-info-premise">导演推动语…</p>
+                  <details>
+                    <summary class="advanced-hidden">详细设定（导演、关系等）</summary>
+                    <div id="scenario-preview-simple-body-alt"><!-- 保留 --></div>
+                  </details>
+                </div>
+                <pre id="scenario-preview" class="code-view advanced-only">点击「查看场景 JSON」后，这里会显示当前场景内容。</pre>
+              </article>
+              <article class="inset-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">历史</p>
+                    <h3>最近运行</h3>
+                  </div>
+                </div>
+                <div id="recent-runs" class="recent-runs empty-state">正在读取最近运行...</div>
+              </article>
+            </div>
+          </section>
+
+          <section class="surface">
+            <div class="section-heading">
+              <div>
+                <p class="section-tag">编辑器</p>
+                <h2>世界、人物与导演设定</h2>
+              </div>
+              <div class="toolbar-row advanced-only">
+                <button class="ghost-button" id="add-character" type="button">新增角色</button>
+                <button class="ghost-button" id="add-relationship" type="button">新增关系</button>
+                <button class="ghost-button" id="add-beat" type="button">新增拍点</button>
+                <button class="ghost-button" id="export-scenario" type="button">导出设定</button>
+                <button class="ghost-button" id="load-outline-example" type="button">载入大纲示例</button>
+              </div>
+              <p class="simple-editor-hint advanced-hidden">需要增删角色、改关系或拍点时，关闭右上角「简单模式」即可。</p>
+            </div>
+
+            <section class="starter-panel inset-panel">
+              <div>
+                <p class="section-tag">模板</p>
+                <h3>先把局面点活，再往下改</h3>
+                <p>如果你不想逐项填空，可以先套一个人物关系模板，让系统先有对立、悬念和推进方向。</p>
+              </div>
+              <div class="toolbar-row">
+                <button class="ghost-button" id="starter-three-party" type="button">一键三人局</button>
+                <button class="ghost-button" id="starter-sect-rivalry" type="button">一键宗门对手局</button>
+                <button class="ghost-button" id="starter-clear-cast" type="button">清空人物与拍点</button>
+              </div>
+            </section>
+
+            <div class="editor-tabs-shell">
+              <div class="editor-tabs" id="editor-tabs">
+                <button class="editor-tab is-active" type="button" data-editor-section-target="world">世界舞台</button>
+                <button class="editor-tab" type="button" data-editor-section-target="director">导演推动</button>
+                <button class="editor-tab" type="button" data-editor-section-target="characters" data-simple-hide="1">人物卡</button>
+                <button class="editor-tab" type="button" data-editor-section-target="relationships" data-simple-hide="1">人物关系</button>
+                <button class="editor-tab" type="button" data-editor-section-target="beats" data-simple-hide="1">关键拍点</button>
+                <button class="editor-tab" type="button" data-editor-section-target="advanced" data-simple-hide="1">高级预览</button>
+              </div>
+              <p class="editor-tab-copy" id="editor-tab-copy">先把世界舞台、地点和未解钩子定清楚，后面的角色行为才会更有因果。</p>
+              <div class="completion-indicator" id="completion-indicator"></div>
+            </div>
+
+            <div id="story-editor" class="story-editor">
+              <section class="editor-block" data-editor-section="world">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">世界</p>
+                    <h3>世界舞台</h3>
+                  </div>
+                </div>
+                <div class="editor-grid editor-grid-3">
+                  <label>
+                    <span class="label-simple">故事发生的世界 / 门派名</span>
+                    <span class="label-advanced">世界名</span>
+                    <input id="editor-world-name" data-bind="world.world_name" type="text" />
+                  </label>
+                  <label>
+                    <span class="label-simple">眼下是什么阶段（一句话）</span>
+                    <span class="label-advanced">当前阶段</span>
+                    <input id="editor-world-phase" data-bind="world.phase" type="text" />
+                  </label>
+                  <label>
+                    <span class="label-simple">主题标签（可选）</span>
+                    <span class="label-advanced">剧情主题</span>
+                    <input id="editor-meta-theme" data-bind="meta.theme" type="text" />
+                  </label>
+                </div>
+                <div class="editor-grid editor-grid-2">
+                  <label>
+                    <span class="label-simple">台面上发生了什么（每行一条）</span>
+                    <span class="label-advanced">公开事件</span>
+                    <textarea id="editor-public-events" data-bind="world.public_events" data-format="lines" rows="4"></textarea>
+                  </label>
+                  <label>
+                    <span class="label-simple">背后的暗线（可选，每行一条）</span>
+                    <span class="label-advanced">隐藏暗线</span>
+                    <textarea id="editor-hidden-threads" data-bind="world.hidden_threads" data-format="lines" rows="4"></textarea>
+                  </label>
+                </div>
+                <div class="editor-grid editor-grid-2">
+                  <label>
+                    <span class="label-simple">还没揭晓的悬念（每行一条）</span>
+                    <span class="label-advanced">未解钩子</span>
+                    <textarea id="editor-unresolved-hooks" data-bind="world.unresolved_hooks" data-format="lines" rows="4"></textarea>
+                  </label>
+                  <label>
+                    <span class="label-simple">故事发生在哪里（每行一个地点）</span>
+                    <span class="label-advanced">地点列表</span>
+                    <textarea id="editor-locations" data-bind="locations" data-format="lines" rows="4"></textarea>
+                  </label>
+                </div>
+                <div class="editor-grid editor-grid-3 advanced-only">
+                  <label>
+                    <span>境界序列</span>
+                    <textarea id="editor-realm-order" data-bind="world.rules.realm_order" data-format="lines" rows="4"></textarea>
+                  </label>
+                  <label>
+                    <span>禁忌行为</span>
+                    <textarea id="editor-forbidden-actions" data-bind="world.rules.forbidden_actions" data-format="lines" rows="4"></textarea>
+                  </label>
+                  <label>
+                    <span>章节焦点</span>
+                    <textarea id="editor-chapter-focus" data-bind="chapter_style.focus" rows="4"></textarea>
+                  </label>
+                </div>
+                <div class="editor-grid editor-grid-3 advanced-only">
+                  <label>
+                    <span>题材</span>
+                    <input id="editor-chapter-genre" data-bind="chapter_style.genre" type="text" />
+                  </label>
+                  <label>
+                    <span>文风</span>
+                    <input id="editor-chapter-tone" data-bind="chapter_style.tone" type="text" />
+                  </label>
+                  <label>
+                    <span>种子备注</span>
+                    <input id="editor-meta-note" data-bind="meta.seed_note" type="text" />
+                  </label>
+                </div>
+              </section>
+
+              <section class="editor-block hidden" data-editor-section="director">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">导演</p>
+                    <h3>导演推动</h3>
+                  </div>
+                </div>
+                <div class="editor-grid editor-grid-2 advanced-only">
+                  <label>
+                    <span>导演模式</span>
+                    <select id="editor-director-mode" data-bind="director_state.mode">
+                      <option value="hybrid">混合：大纲与自由兼顾</option>
+                      <option value="outline">偏重：按大纲推进</option>
+                      <option value="free">偏重：自由发挥</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>当前焦点</span>
+                    <input id="editor-current-focus" data-bind="director_state.current_focus" type="text" />
+                  </label>
+                </div>
+                <label>
+                  <span class="label-simple">用一段话交代故事背景（给系统的「剧情说明书」）</span>
+                  <span class="label-advanced">故事前提</span>
+                  <textarea id="editor-premise" data-bind="director_state.premise" rows="3"></textarea>
+                </label>
+                <label>
+                  <span class="label-simple">贯穿全篇的核心问题（可选，与左侧启动栏可二选一）</span>
+                  <span class="label-advanced">戏剧问题</span>
+                  <textarea id="editor-guiding-question" data-bind="director_state.guiding_question" rows="2"></textarea>
+                </label>
+                <label>
+                  <span class="label-simple">写作侧重点（可选）</span>
+                  <span class="label-advanced">编剧提示</span>
+                  <textarea id="editor-writer-brief" data-bind="director_state.writer_brief" rows="3"></textarea>
+                </label>
+              </section>
+
+              <section class="editor-block hidden" data-editor-section="characters">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">角色</p>
+                    <h3>人物卡</h3>
+                  </div>
+                </div>
+                <div id="character-editor-list" class="editor-stack"></div>
+              </section>
+
+              <section class="editor-block hidden" data-editor-section="relationships">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">关系</p>
+                    <h3>人物关系</h3>
+                  </div>
+                </div>
+                <div id="relationship-editor-list" class="editor-stack"></div>
+              </section>
+
+              <section class="editor-block hidden" data-editor-section="beats">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">情节</p>
+                    <h3>关键拍点</h3>
+                  </div>
+                </div>
+                <div id="beat-editor-list" class="editor-stack"></div>
+              </section>
+
+              <section class="editor-block hidden" data-editor-section="advanced">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">高级</p>
+                    <h3>高级预览</h3>
+                  </div>
+                </div>
+                <pre id="editor-json-preview" class="code-view">编辑器载入后，这里会实时显示当前 JSON。</pre>
+              </section>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="preflight-modal">
+      <div class="modal-card">
+        <p class="section-tag">还差一步</p>
+        <h2>启动前检查</h2>
+        <div class="modal-body">
+          <p id="preflight-mode-copy">你选择了「真实模型」，需要可用的模型服务连接才能完成本轮。</p>
+          <ul class="bullet-list" id="preflight-missing-list"></ul>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-button" id="preflight-back" type="button">返回填写</button>
+          <button class="primary-button" id="preflight-switch-rules" type="button">改用本机快速试跑</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/static/studio.js"></script>
+  </body>
+</html>

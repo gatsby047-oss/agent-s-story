@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a5568"/>
+      <stop offset="100%" style="stop-color:#2d3748"/>
+    </linearGradient>
+    <linearGradient id="agentGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea"/>
+      <stop offset="100%" style="stop-color:#764ba2"/>
+    </linearGradient>
+    <linearGradient id="engineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb"/>
+      <stop offset="100%" style="stop-color:#f5576c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGrad)" rx="12"/>
+
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#e2e8f0" text-anchor="middle">Tasy 叙事引擎架构</text>
+
+  <!-- Scenario Box -->
+  <rect x="40" y="70" width="120" height="60" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
+  <text x="100" y="100" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e2e8f0" text-anchor="middle">场景种子</text>
+  <text x="100" y="118" font-family="Arial, sans-serif" font-size="10" fill="#a0aec0" text-anchor="middle">Scenario</text>
+
+  <!-- Arrow down -->
+  <path d="M100 130 L100 160" stroke="#667eea" stroke-width="2" fill="none"/>
+  <polygon points="100,170 95,160 105,160" fill="#667eea"/>
+
+  <!-- Orchestrator Box -->
+  <rect x="300" y="180" width="200" height="80" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
+  <text x="400" y="210" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#e2e8f0" text-anchor="middle">编排器 Orchestrator</text>
+  <text x="400" y="235" font-family="Arial, sans-serif" font-size="11" fill="#a0aec0" text-anchor="middle">主循环 + 状态管理</text>
+  <text x="400" y="250" font-family="Arial, sans-serif" font-size="11" fill="#a0aec0" text-anchor="middle">进度回调 + 事件调度</text>
+
+  <!-- Character Agent Box -->
+  <rect x="40" y="200" width="140" height="60" rx="8" fill="url(#agentGrad)" filter="url(#shadow)"/>
+  <text x="110" y="225" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">角色 Agent</text>
+  <text x="110" y="243" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle">Character Agent</text>
+
+  <!-- Arrow from scenario to orchestrator -->
+  <path d="M160 100 C180 100 180 180 300 210" stroke="#667eea" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+  <polygon points="300,210 290,205 295,215" fill="#667eea"/>
+
+  <!-- Director Agent Box -->
+  <rect x="620" y="200" width="140" height="60" rx="8" fill="url(#engineGrad)" filter="url(#shadow)"/>
+  <text x="690" y="225" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">导演 Agent</text>
+  <text x="690" y="243" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.8)" text-anchor="middle">Director Agent</text>
+
+  <!-- World Resolver Box -->
+  <rect x="200" y="340" width="140" height="60" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
+  <text x="270" y="365" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e2e8f0" text-anchor="middle">世界解析器</text>
+  <text x="270" y="383" font-family="Arial, sans-serif" font-size="10" fill="#a0aec0" text-anchor="middle">World Resolver</text>
+
+  <!-- Novelist Box -->
+  <rect x="460" y="340" width="140" height="60" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
+  <text x="530" y="365" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e2e8f0" text-anchor="middle">小说家</text>
+  <text x="530" y="383" font-family="Arial, sans-serif" font-size="10" fill="#a0aec0" text-anchor="middle">Novelist</text>
+
+  <!-- Historian Box -->
+  <rect x="460" y="440" width="140" height="60" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
+  <text x="530" y="465" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e2e8f0" text-anchor="middle">历史学家</text>
+  <text x="530" y="483" font-family="Arial, sans-serif" font-size="10" fill="#a0aec0" text-anchor="middle">Historian</text>
+
+  <!-- Event Stream Box -->
+  <rect x="40" y="340" width="120" height="60" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
+  <text x="100" y="365" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e2e8f0" text-anchor="middle">事件流</text>
+  <text x="100" y="383" font-family="Arial, sans-serif" font-size="10" fill="#a0aec0" text-anchor="middle">Event Stream</text>
+
+  <!-- Arrows -->
+  <!-- Character to Resolver -->
+  <path d="M110 260 L110 290 L200 330" stroke="#667eea" stroke-width="2" fill="none"/>
+  <polygon points="200,330 193,323 203,323" fill="#667eea"/>
+
+  <!-- Resolver to Director (feedback) -->
+  <path d="M340 370 L440 370 L440 260 L620 230" stroke="#f093fb" stroke-width="2" fill="none"/>
+  <polygon points="620,230 612,237 622,237" fill="#f093fb"/>
+
+  <!-- Resolver to Event -->
+  <path d="M270 400 L270 420 L160 340" stroke="#667eea" stroke-width="2" fill="none"/>
+  <polygon points="160,340 167,347 157,347" fill="#667eea"/>
+
+  <!-- Director to Orchestrator -->
+  <path d="M690 200 L690 170 L500 170 L400 180" stroke="#f5576c" stroke-width="2" fill="none"/>
+  <polygon points="400,180 408,173 398,173" fill="#f5576c"/>
+
+  <!-- Novelist from Orchestrator -->
+  <path d="M500 260 L500 290 L530 340" stroke="#667eea" stroke-width="2" fill="none"/>
+  <polygon points="530,340 523,333 533,333" fill="#667eea"/>
+
+  <!-- Novelist to Historian -->
+  <path d="M530 400 L530 420 L530 440" stroke="#667eea" stroke-width="2" fill="none"/>
+  <polygon points="530,440 525,432 535,432" fill="#667eea"/>
+
+  <!-- Output Files -->
+  <rect x="640" y="440" width="120" height="100" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>
+  <text x="700" y="465" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e2e8f0" text-anchor="middle">输出文件</text>
+  <text x="700" y="485" font-family="monospace" font-size="9" fill="#a0aec0" text-anchor="middle">world_state.json</text>
+  <text x="700" y="500" font-family="monospace" font-size="9" fill="#a0aec0" text-anchor="middle">characters.json</text>
+  <text x="700" y="515" font-family="monospace" font-size="9" fill="#a0aec0" text-anchor="middle">events.jsonl</text>
+  <text x="700" y="530" font-family="monospace" font-size="9" fill="#a0aec0" text-anchor="middle">summaries/*.md</text>
+
+  <!-- Historian to Output -->
+  <path d="M600 470 L640 470" stroke="#667eea" stroke-width="2" fill="none"/>
+  <polygon points="640,470 632,465 632,475" fill="#667eea"/>
+
+  <!-- Legend -->
+  <rect x="40" y="530" width="20" height="20" rx="4" fill="url(#agentGrad)"/>
+  <text x="70" y="545" font-family="Arial, sans-serif" font-size="12" fill="#e2e8f0">Agent</text>
+
+  <rect x="160" y="530" width="20" height="20" rx="4" fill="url(#engineGrad)"/>
+  <text x="190" y="545" font-family="Arial, sans-serif" font-size="12" fill="#e2e8f0">Director</text>
+
+  <rect x="280" y="530" width="20" height="20" rx="4" fill="url(#boxGrad)"/>
+  <text x="310" y="545" font-family="Arial, sans-serif" font-size="12" fill="#e2e8f0">Core Module</text>
+
+</svg>

@@ -1,0 +1,152 @@
+.observatory-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.observatory-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  border-top: 3px solid var(--gold-soft);
+  box-shadow: var(--shadow-soft), var(--shadow);
+}
+
+.observatory-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.observatory-side {
+  position: sticky;
+  top: 16px;
+}
+
+.observatory-main {
+  display: grid;
+  gap: 20px;
+}
+
+.snapshot-meta {
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.panel-storyline {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-storyline::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(127, 47, 34, 0.72), rgba(200, 131, 91, 0.22));
+}
+
+.observatory-side .recent-runs {
+  max-height: calc(100vh - 220px);
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.reader-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.reader-tab {
+  padding: 12px 18px;
+  border: 1px solid rgba(78, 58, 39, 0.12);
+  background: rgba(255, 248, 239, 0.85);
+}
+
+.overview-grid,
+.document-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.overview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.character-grid,
+.relationship-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.timeline,
+.document-list,
+.reader-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.character-card,
+.relationship-card,
+.event-card {
+  padding: 18px;
+  border: 1px solid rgba(78, 58, 39, 0.1);
+  border-radius: 22px;
+  background: rgba(255, 252, 247, 0.88);
+}
+
+.character-head,
+.relationship-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.character-name,
+.relationship-title,
+.event-title {
+  font-family: var(--font-display);
+  margin-bottom: 6px;
+}
+
+.character-meta,
+.relationship-stage,
+.event-meta {
+  color: var(--muted);
+}
+
+.emotion-bars {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+@media (max-width: 1200px) {
+  .observatory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .observatory-side {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .overview-grid,
+  .character-grid,
+  .relationship-grid,
+  .document-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .observatory-hero {
+    flex-direction: column;
+    align-items: start;
+  }
+}

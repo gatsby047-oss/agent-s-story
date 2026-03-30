@@ -1,0 +1,37 @@
+# Tasy 玄幻多 Agent 叙事引擎 Docker Compose 配置
+
+version: '3.8'
+
+services:
+  agentstory:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentstory
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - STORY_LLM_PROVIDER=${STORY_LLM_PROVIDER:-openai}
+      - STORY_LLM_MODEL=${STORY_LLM_MODEL:-gpt-4}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      # 持久化数据目录
+      - ./data:/app/data
+      # 持久化场景配置
+      - ./scenarios:/app/scenarios
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 可选: 使用 watchtower 自动更新容器
+  # watchtower:
+  #   image: containrrr/watchtower
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #   command: --interval 86400 agentstory

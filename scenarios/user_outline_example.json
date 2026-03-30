@@ -1,0 +1,34 @@
+{
+  "director_state": {
+    "mode": "hybrid",
+    "premise": "秘境试炼开启前夕，宗门内部名额之争、隐秘同盟和角色各自的秘密互相纠缠，表面平静下暗流加速失衡。",
+    "guiding_question": "当名额、同盟与秘密同时被逼到台前时，谁会先失去退路？",
+    "writer_brief": "把重点放在同盟如何一步步变成负担，以及主角为了保住秘密会怎样慢慢偏离原本的底线。",
+    "outline_beats": [
+      {
+        "title": "公开名额风波",
+        "guidance": "原本停留在私下较劲的名额竞争，第一次在公开场合失控，让主要人物再也不能只靠暗手周旋。",
+        "source": "user",
+        "status": "pending",
+        "target_turn": 3,
+        "tags": ["冲突", "权力"]
+      },
+      {
+        "title": "同盟第一次反噬",
+        "guidance": "两名已经合作的角色因为彼此牵连而一起承受代价，让合作从互利转向负担。",
+        "source": "user",
+        "status": "pending",
+        "target_turn": 6,
+        "tags": ["关系", "代价"]
+      },
+      {
+        "title": "秘密几乎泄露",
+        "guidance": "至少一名关键角色的秘密接近暴露边缘，逼迫他在信任与自保之间做出更痛苦的选择。",
+        "source": "user",
+        "status": "pending",
+        "target_turn": 9,
+        "tags": ["秘密", "抉择"]
+      }
+    ]
+  }
+}

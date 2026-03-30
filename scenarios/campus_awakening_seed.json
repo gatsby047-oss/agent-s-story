@@ -1,0 +1,113 @@
+{
+  "world": {
+    "world_name": "星落学院",
+    "phase": "学期考核周",
+    "time_tick": 0,
+    "public_events": [
+      "期末实战考核将在三天后举行"
+    ],
+    "hidden_threads": [
+      "学院高层正在秘密筹备一场变革",
+      "学生会长候选人之间暗流涌动"
+    ],
+    "rules": {
+      "realm_order": ["新生", "精英", "核心"],
+      "forbidden_actions": ["考核期间禁止组队作弊"]
+    },
+    "drama_score": 0,
+    "unresolved_hooks": [
+      "谁将成为新一任学生会长？"
+    ]
+  },
+  "characters": [
+    {
+      "name": "陆子衿",
+      "identity": "大一新生",
+      "realm": "新生中期",
+      "personality": ["内敛", "执着"],
+      "desire": "证明自己不是走后门进来的",
+      "fear": "辜负已故恩师的期望",
+      "bottom_line": "绝不违背学术诚信",
+      "secret": "掌握一门失传已久的能力",
+      "current_goal": "在考核中证明自己",
+      "resources": ["恩师遗留笔记"],
+      "biases": ["不相信天才只靠天赋"],
+      "emotion_state": {"joy": 10, "anger": 5, "fear": 30, "stress": 35, "hope": 40}
+    },
+    {
+      "name": "顾明月",
+      "identity": "学生会长候选人",
+      "realm": "精英后期",
+      "personality": ["冷静", "手腕"],
+      "desire": "连任学生会长，为学院做实事",
+      "fear": "被对手抓住把柄",
+      "bottom_line": "不能损害学院利益",
+      "secret": "与某位高层有私人关系",
+      "current_goal": "赢得连任",
+      "resources": ["广泛人脉", "丰富经验"],
+      "biases": ["用人不疑，疑人不用"],
+      "emotion_state": {"joy": 20, "anger": 8, "fear": 15, "stress": 25, "hope": 50}
+    },
+    {
+      "name": "林逸风",
+      "identity": "学生会长候选人",
+      "realm": "精英中期",
+      "personality": ["张扬", "热血"],
+      "desire": "打破现有格局，带来新气象",
+      "fear": "被既得利益集团排挤",
+      "bottom_line": "为学生争取权益",
+      "secret": "暗中调查学院黑幕",
+      "current_goal": "击败顾明月",
+      "resources": ["个人魅力", "激进派支持"],
+      "biases": ["看不惯官僚作风"],
+      "emotion_state": {"joy": 25, "anger": 15, "fear": 10, "stress": 20, "hope": 45}
+    },
+    {
+      "name": "苏晚吟",
+      "identity": "图书馆管理员",
+      "realm": "核心成员",
+      "personality": ["温和", "博学"],
+      "desire": "守护学院历史与秘密",
+      "fear": "学院陷入动荡",
+      "bottom_line": "保护学生安全",
+      "secret": "知道学院成立初期的真相",
+      "current_goal": "观察新一代的成长",
+      "resources": ["学院档案", "丰富知识"],
+      "biases": ["相信历史自有公论"],
+      "emotion_state": {"joy": 15, "anger": 5, "fear": 20, "stress": 15, "hope": 35}
+    }
+  ],
+  "relationships": [
+    {"from": "陆子衿", "to": "顾明月", "trust": 1, "hostility": 0, "dependency": 0, "suspicion": 1, "fear": 0, "jealousy": 0, "admiration": 2, "utility": 0, "closeness": 0, "recent_impression": "气场很强，但还看不透。"},
+    {"from": "顾明月", "to": "陆子衿", "trust": 0, "hostility": 0, "dependency": 0, "suspicion": 1, "fear": 0, "jealousy": 0, "admiration": 1, "utility": 0, "closeness": 0, "recent_impression": "新生里难得的沉稳之辈。"},
+    {"from": "陆子衿", "to": "林逸风", "trust": 1, "hostility": 0, "dependency": 0, "suspicion": 0, "fear": 0, "jealousy": 0, "admiration": 2, "utility": 1, "closeness": 1, "recent_impression": "有魄力，值得学习。"},
+    {"from": "林逸风", "to": "陆子衿", "trust": 2, "hostility": 0, "dependency": 0, "suspicion": 0, "fear": 0, "jealousy": 0, "admiration": 2, "utility": 1, "closeness": 1, "recent_impression": "这小子有潜力培养。"},
+    {"from": "顾明月", "to": "林逸风", "trust": -1, "hostility": 3, "dependency": 0, "suspicion": 2, "fear": 1, "jealousy": 0, "admiration": 0, "utility": 0, "closeness": 0, "recent_impression": "野心勃勃的对手。"},
+    {"from": "林逸风", "to": "顾明月", "trust": -2, "hostility": 4, "dependency": 0, "suspicion": 3, "fear": 0, "jealousy": 0, "admiration": 1, "utility": 0, "closeness": 0, "recent_impression": "既得利益的守护者。"},
+    {"from": "苏晚吟", "to": "陆子衿", "trust": 2, "hostility": 0, "dependency": 0, "suspicion": 0, "fear": 0, "jealousy": 0, "admiration": 2, "utility": 1, "closeness": 1, "recent_impression": "像是故人的影子。"},
+    {"from": "顾明月", "to": "苏晚吟", "trust": 2, "hostility": 0, "dependency": 1, "suspicion": 0, "fear": 1, "jealousy": 0, "admiration": 3, "utility": 1, "closeness": 0, "recent_impression": "学院的活字典，不能得罪。"}
+  ],
+  "locations": [
+    "主教学楼",
+    "图书馆",
+    "学生会办公室",
+    "考核训练场",
+    "学院天台"
+  ],
+  "chapter_style": {
+    "genre": "校园异能",
+    "tone": "悬疑、成长、青春",
+    "focus": "学生政治与能力觉醒"
+  },
+  "director_state": {
+    "mode": "free",
+    "premise": "学期考核周，学生会选举与考核同时进行，各方势力暗中角力。",
+    "guiding_question": "在权力与成长的十字路口，每个人会做出怎样的选择？",
+    "writer_brief": "展现校园政治与个人成长的交织，让角色在选择中塑造自己。",
+    "outline_beats": []
+  },
+  "meta": {
+    "theme": "校园成长",
+    "seed_note": "自由发挥模式，适合探索性创作"
+  }
+}

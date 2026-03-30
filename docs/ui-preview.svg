@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e293b"/>
+      <stop offset="100%" style="stop-color:#334155"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e293b"/>
+      <stop offset="100%" style="stop-color:#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="url(#bg)" rx="12"/>
+
+  <!-- Browser Chrome -->
+  <rect x="10" y="10" width="280" height="30" fill="#334155" rx="6"/>
+  <circle cx="30" cy="25" r="6" fill="#ef4444"/>
+  <circle cx="50" cy="25" r="6" fill="#f59e0b"/>
+  <circle cx="70" cy="25" r="6" fill="#10b981"/>
+  <rect x="90" y="18" width="180" height="14" fill="#475569" rx="3"/>
+  <text x="100" y="28" fill="#94a3b8" font-size="8">127.0.0.1:8000/studio</text>
+
+  <!-- === PAGE 1: Studio (创作页) === -->
+  <rect x="10" y="45" width="280" height="445" fill="#1e293b" rx="8" filter="url(#shadow)"/>
+
+  <!-- Header -->
+  <rect x="10" y="45" width="280" height="50" fill="url(#header)" rx="8"/>
+  <text x="30" y="75" fill="#fff" font-size="14" font-weight="bold">🎬 创作页 / Studio</text>
+
+  <!-- Nav -->
+  <rect x="20" y="105" width="260" height="30" fill="#334155" rx="4"/>
+  <text x="35" y="123" fill="#94a3b8" font-size="10">首页 | 创作 | 观察</text>
+
+  <!-- Config Panel -->
+  <rect x="20" y="145" width="260" height="180" fill="url(#card)" rx="6" stroke="#475569" stroke-width="1"/>
+  <text x="30" y="165" fill="#60a5fa" font-size="11" font-weight="bold">⚙️ 运行配置</text>
+  <rect x="30" y="175" width="240" height="25" fill="#0f172a" rx="3"/>
+  <text x="35" y="191" fill="#94a3b8" font-size="9">回合数: 10</text>
+  <rect x="30" y="205" width="240" height="25" fill="#0f172a" rx="3"/>
+  <text x="35" y="221" fill="#94a3b8" font-size="9">引擎: rules</text>
+  <rect x="30" y="235" width="240" height="25" fill="#0f172a" rx="3"/>
+  <text x="35" y="251" fill="#94a3b8" font-size="9">导演模式: hybrid</text>
+
+  <!-- Run Button -->
+  <rect x="90" y="300" width="120" height="35" fill="#3b82f6" rx="6"/>
+  <text x="150" y="321" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">▶ 开始运行</text>
+
+  <!-- Status -->
+  <rect x="20" y="350" width="260" height="120" fill="url(#card)" rx="6" stroke="#475569" stroke-width="1"/>
+  <text x="30" y="370" fill="#10b981" font-size="11" font-weight="bold">📊 运行状态</text>
+  <text x="30" y="395" fill="#94a3b8" font-size="9">[Turn 3/10] 开始角色决策</text>
+  <text x="30" y="415" fill="#94a3b8" font-size="9">[Turn 3/10] 裁定世界事件</text>
+  <text x="30" y="435" fill="#94a3b8" font-size="9">[Turn 3/10] 导演检查戏剧注入</text>
+
+  <!-- === PAGE 2: Observatory (观察页) === -->
+  <rect x="310" y="45" width="280" height="445" fill="#1e293b" rx="8" filter="url(#shadow)"/>
+
+  <!-- Header -->
+  <rect x="310" y="45" width="280" height="50" fill="url(#header)" rx="8"/>
+  <text x="330" y="75" fill="#fff" font-size="14" font-weight="bold">🔭 观察页 / Observatory</text>
+
+  <!-- Nav -->
+  <rect x="320" y="105" width="260" height="30" fill="#334155" rx="4"/>
+  <text x="335" y="123" fill="#94a3b8" font-size="10">进度 | 关系 | 时间线 | 章节</text>
+
+  <!-- Character Cards -->
+  <rect x="320" y="145" width="120" height="100" fill="url(#card)" rx="6" stroke="#475569"/>
+  <text x="330" y="165" fill="#f59e0b" font-size="10" font-weight="bold">楚墨</text>
+  <text x="330" y="185" fill="#94a3b8" font-size="8">状态: 谨慎观望期</text>
+  <text x="330" y="200" fill="#94a3b8" font-size="8">情感: 压45 惧38</text>
+  <text x="330" y="215" fill="#94a3b8" font-size="8">记忆: 5条</text>
+  <text x="330" y="230" fill="#64748b" font-size="7">他想守住秘密...</text>
+
+  <rect x="460" y="145" width="120" height="100" fill="url(#card)" rx="6" stroke="#475569"/>
+  <text x="470" y="165" fill="#ef4444" font-size="10" font-weight="bold">沈青</text>
+  <text x="470" y="185" fill="#94a3b8" font-size="8">状态: 锋芒反击期</text>
+  <text x="470" y="200" fill="#94a3b8" font-size="8">情感: 怒62 压28</text>
+  <text x="470" y="215" fill="#94a3b8" font-size="8">记忆: 4条</text>
+  <text x="470" y="230" fill="#64748b" font-size="7">她想证明自己...</text>
+
+  <!-- Events Timeline -->
+  <rect x="320" y="260" width="260" height="100" fill="url(#card)" rx="6" stroke="#475569"/>
+  <text x="330" y="280" fill="#60a5fa" font-size="10" font-weight="bold">📜 近期事件</text>
+  <text x="330" y="300" fill="#94a3b8" font-size="8">Turn 3: 秘境提前异动</text>
+  <text x="330" y="315" fill="#64748b" font-size="7">玄月秘境的禁制突然震颤...</text>
+  <text x="330" y="335" fill="#94a3b8" font-size="8">Turn 2: 同盟暗流浮现</text>
+  <text x="330" y="350" fill="#64748b" font-size="7">楚墨与沈青的合作开始...</text>
+
+  <!-- Chapter Preview -->
+  <rect x="320" y="375" width="260" height="100" fill="url(#card)" rx="6" stroke="#475569"/>
+  <text x="330" y="395" fill="#a855f7" font-size="10" font-weight="bold">📖 章节预览</text>
+  <text x="330" y="415" fill="#94a3b8" font-size="8">第一章: 秘境异动</text>
+  <text x="330" y="435" fill="#64748b" font-size="7">楚墨站在秘境入口...</text>
+
+  <!-- === PAGE 3: Home (首页) === -->
+  <rect x="610" y="45" width="280" height="445" fill="#1e293b" rx="8" filter="url(#shadow)"/>
+
+  <!-- Header -->
+  <rect x="610" y="45" width="280" height="50" fill="url(#header)" rx="8"/>
+  <text x="630" y="75" fill="#fff" font-size="14" font-weight="bold">🏠 首页 / Home</text>
+
+  <!-- Hero Section -->
+  <rect x="620" y="105" width="260" height="150" fill="url(#card)" rx="6" stroke="#475569"/>
+  <text x="630" y="130" fill="#60a5fa" font-size="12" font-weight="bold">Tasy 叙事控制台</text>
+  <text x="630" y="155" fill="#94a3b8" font-size="9">玄幻多Agent叙事实验项目</text>
+  <text x="630" y="175" fill="#64748b" font-size="8">让角色基于记忆做决策</text>
+  <text x="630" y="190" fill="#64748b" font-size="8">让导演调度戏剧节奏</text>
+
+  <!-- Quick Actions -->
+  <rect x="635" y="210" width="100" height="30" fill="#3b82f6" rx="5"/>
+  <text x="685" y="229" fill="#fff" font-size="10" text-anchor="middle">快速试跑</text>
+  <rect x="755" y="210" width="100" height="30" fill="#10b981" rx="5"/>
+  <text x="805" y="229" fill="#fff" font-size="10" text-anchor="middle">进入创作</text>
+
+  <!-- Recent Runs -->
+  <rect x="620" y="270" width="260" height="100" fill="url(#card)" rx="6" stroke="#475569"/>
+  <text x="630" y="290" fill="#f59e0b" font-size="10" font-weight="bold">🕐 最近运行</text>
+  <text x="630" y="310" fill="#94a3b8" font-size="8">Run 2025-03-29 10:30</text>
+  <text x="630" y="325" fill="#64748b" font-size="7">10回合 · 32事件 · 2章节</text>
+  <text x="630" y="345" fill="#94a3b8" font-size="8">Run 2025-03-29 09:15</text>
+  <text x="630" y="360" fill="#64748b" font-size="7">20回合 · 58事件 · 4章节</text>
+
+  <!-- Footer -->
+  <text x="750" y="470" fill="#64748b" font-size="8" text-anchor="middle">FastAPI + Python 3.11</text>
+
+  <!-- Labels -->
+  <text x="150" y="495" fill="#94a3b8" font-size="10" text-anchor="middle">创作配置页</text>
+  <text x="450" y="495" fill="#94a3b8" font-size="10" text-anchor="middle">结果观察页</text>
+  <text x="750" y="495" fill="#94a3b8" font-size="10" text-anchor="middle">入口首页</text>
+</svg>

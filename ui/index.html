@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasy | 首页</title>
+    <link rel="stylesheet" href="/static/base.css" />
+    <link rel="stylesheet" href="/static/home.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-lockup">
+          <a class="brand-mark" href="/">TASY</a>
+          <div>
+            <p class="section-tag">玄幻叙事工作台</p>
+            <h1 class="site-title">故事推演与阅读</h1>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="主导航">
+          <a class="is-active" href="/">首页</a>
+          <a href="/studio">创作</a>
+          <a href="/observatory">观察</a>
+        </nav>
+        <div class="status-cluster">
+          <div class="status-chip" id="server-status">等待连接</div>
+          <p class="status-note" id="run-status-note">尚未载入运行状态</p>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <section class="home-hero surface">
+          <div class="hero-copy">
+            <p class="section-tag">欢迎</p>
+            <h2>先写好开局，再慢慢读故事</h2>
+            <p class="hero-summary">
+              首页帮你快速试跑、挑选模板，并查看最近的故事运行。想改世界与人物，去创作页；想跟进剧情、关系和章节，去观察页。
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="/studio">去创作页</a>
+              <a class="ghost-button" href="/observatory">去观察页</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="hero-panel">
+              <span class="panel-label">新手可以这样开始</span>
+              <strong>先试跑一轮最省事</strong>
+              <p>用默认场景跑一小段，先看故事如何推进、观察页长什么样，再回来细改设定也不迟。</p>
+            </div>
+            <div class="hero-panel">
+              <span class="panel-label">三个页面各管一件事</span>
+              <strong>入口轻、创作专、阅读静</strong>
+              <p>首页负责快捷入口；创作页专心写设定与启动；观察页只呈现进度与可读内容，不被编辑区打扰。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="entry-grid">
+          <article class="entry-card surface">
+            <p class="section-tag">一键体验</p>
+            <h3>直接试跑一轮</h3>
+            <p>用内置规则快速推进一小段剧情，零配置感受故事走向。</p>
+            <button class="primary-button" id="quick-run-default" type="button">直接试跑一轮</button>
+          </article>
+
+          <article class="entry-card surface">
+            <p class="section-tag">现成开局</p>
+            <h3>三人局模板</h3>
+            <p>自动填入三位角色、关系与关键情节，适合看人物之间的张力。</p>
+            <button class="ghost-button" id="quick-run-three-party" type="button">三人局快速试跑</button>
+          </article>
+
+          <article class="entry-card surface">
+            <p class="section-tag">现成开局</p>
+            <h3>宗门对手模板</h3>
+            <p>更复杂的门派对立开局，方便观察多线关系如何展开。</p>
+            <button class="ghost-button" id="quick-run-sect-rivalry" type="button">宗门对手局快速试跑</button>
+          </article>
+        </section>
+
+        <section class="home-columns">
+          <article class="surface guide-card">
+            <p class="section-tag">使用顺序</p>
+            <h3>怎样用最顺手</h3>
+            <ol class="guide-list">
+              <li>在首页选「试跑」或「去创作页」——想先体验或先改设定都可以。</li>
+              <li>在创作页整理世界、人物、关系与情节要点，然后启动一轮。</li>
+              <li>到观察页阅读进度、人物内心、时间线与章节草稿。</li>
+            </ol>
+          </article>
+
+          <article class="surface recent-card">
+            <div class="section-heading">
+              <div>
+                <p class="section-tag">历史记录</p>
+                <h3>最近运行</h3>
+              </div>
+              <a class="text-link" href="/observatory">打开观察页</a>
+            </div>
+            <div id="recent-runs" class="recent-runs empty-state">正在读取最近运行...</div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="onboarding-modal" aria-hidden="true">
+      <div class="modal-card onboarding-card">
+        <p class="section-tag">初次使用</p>
+        <h2>三件事帮你入门</h2>
+        <div class="modal-body">
+          <article class="onboarding-step">
+            <strong>这是什么</strong>
+            <p>本地运行的故事实验台：角色、编剧、写手分工推进，在同一片「世界状态」里连续推演，而不是一次性生成一段文案。</p>
+          </article>
+          <article class="onboarding-step">
+            <strong>从哪里开始</strong>
+            <p>想先玩起来，在首页点试跑；想自己搭世界，去创作页改设定后再启动。</p>
+          </article>
+          <article class="onboarding-step">
+            <strong>结果在哪里看</strong>
+            <p>观察页集中展示进度、导演视角、人物内心、关系、时间线、摘要与章节。</p>
+          </article>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-button" id="dismiss-onboarding" type="button">知道了</button>
+          <button class="primary-button" id="onboarding-start" type="button">去创作页</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/static/home.js"></script>
+  </body>
+</html>

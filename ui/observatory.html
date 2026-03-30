@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasy | 观察页</title>
+    <link rel="stylesheet" href="/static/base.css" />
+    <link rel="stylesheet" href="/static/observatory.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-lockup">
+          <a class="brand-mark" href="/">TASY</a>
+          <div>
+            <p class="section-tag">观察</p>
+            <h1 class="site-title">阅读与进度</h1>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/">首页</a>
+          <a href="/studio">创作</a>
+          <a class="is-active" href="/observatory">观察</a>
+        </nav>
+        <div class="status-cluster">
+          <div class="status-chip" id="server-status">等待连接</div>
+          <p class="status-note" id="run-status-note">尚未载入观察页状态</p>
+        </div>
+      </header>
+
+      <main class="observatory-layout">
+        <section class="observatory-hero surface">
+          <div>
+            <p class="section-tag">阅读区</p>
+            <h2>专心读故事，不被编辑打扰</h2>
+            <p class="section-copy">
+              进行中的运行会自动刷新进度；已完成的可从「最近运行」打开。人物、关系、时间线与章节都集中在这里。
+            </p>
+          </div>
+          <div class="toolbar-row">
+            <a class="ghost-button" href="/studio">返回创作页</a>
+            <button class="primary-button" id="refresh-current" type="button">刷新当前上下文</button>
+          </div>
+        </section>
+
+        <section class="observatory-grid">
+          <aside class="surface observatory-side">
+            <div class="section-heading">
+              <div>
+                <p class="section-tag">历史</p>
+                <h3>最近运行</h3>
+              </div>
+            </div>
+            <div id="recent-runs" class="recent-runs empty-state">正在读取最近运行...</div>
+          </aside>
+
+          <div class="observatory-main">
+            <section class="surface panel-storyline">
+              <div class="section-heading">
+                <div>
+                  <p class="section-tag">概览</p>
+                  <h3>本轮故事速览</h3>
+                </div>
+                <div class="snapshot-meta" id="snapshot-meta">尚未选择运行结果</div>
+              </div>
+              <p class="storyline-note" id="storyline-note">从创作页发起运行后，这里会实时接手观察；也可以从最近运行里切换历史结果。</p>
+              <div class="metric-grid" id="metric-grid">
+                <article class="metric-card">
+                  <span class="metric-label">已推进回合</span>
+                  <strong class="metric-value">-</strong>
+                </article>
+                <article class="metric-card">
+                  <span class="metric-label">剧情节点</span>
+                  <strong class="metric-value">-</strong>
+                </article>
+                <article class="metric-card">
+                  <span class="metric-label">阶段摘要</span>
+                  <strong class="metric-value">-</strong>
+                </article>
+                <article class="metric-card">
+                  <span class="metric-label">章节草稿</span>
+                  <strong class="metric-value">-</strong>
+                </article>
+              </div>
+            </section>
+
+            <section class="surface">
+              <div class="reader-tabs" id="reader-tabs">
+                <button class="reader-tab is-active" type="button" data-reader-section-target="overview">本轮进展</button>
+                <button class="reader-tab" type="button" data-reader-section-target="characters">人物内心</button>
+                <button class="reader-tab" type="button" data-reader-section-target="relationships">人物关系</button>
+                <button class="reader-tab" type="button" data-reader-section-target="timeline">时间线</button>
+                <button class="reader-tab" type="button" data-reader-section-target="documents">摘要与章节</button>
+              </div>
+              <p class="reader-tab-copy" id="reader-tab-copy">先看本轮推进和导演视角，确认这次运行到底把局势推到了哪里。</p>
+            </section>
+
+            <section data-reader-section="overview">
+              <div class="overview-grid">
+                <article class="surface">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="section-tag">导演</p>
+                      <h3>导演视角</h3>
+                    </div>
+                  </div>
+                  <div id="director-view" class="empty-state">还没有可读取的导演视角。</div>
+                </article>
+                <article class="surface">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="section-tag">进度</p>
+                      <h3>后台进度</h3>
+                    </div>
+                  </div>
+                  <div id="progress-log" class="log-view empty-state">开始运行后，这里会按时间流显示后台进度。</div>
+                </article>
+              </div>
+            </section>
+
+            <section class="hidden" data-reader-section="characters">
+              <article class="surface">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">人物</p>
+                    <h3>人物内心</h3>
+                  </div>
+                </div>
+                <div id="character-grid" class="character-grid empty-state">还没有人物内心数据。</div>
+              </article>
+            </section>
+
+            <section class="hidden" data-reader-section="relationships">
+              <article class="surface">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">关系</p>
+                    <h3>人物关系</h3>
+                  </div>
+                </div>
+                <div id="relationship-grid" class="relationship-grid empty-state">还没有关系变化数据。</div>
+              </article>
+            </section>
+
+            <section class="hidden" data-reader-section="timeline">
+              <article class="surface">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="section-tag">时间</p>
+                    <h3>故事时间线</h3>
+                  </div>
+                </div>
+                <div id="event-timeline" class="timeline empty-state">还没有事件时间线。</div>
+              </article>
+            </section>
+
+            <section class="hidden" data-reader-section="documents">
+              <div class="document-grid">
+                <article class="surface">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="section-tag">摘要</p>
+                      <h3>阶段摘要</h3>
+                    </div>
+                  </div>
+                  <div id="summary-list" class="document-list empty-state">还没有阶段摘要。</div>
+                </article>
+                <article class="surface">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="section-tag">章节</p>
+                      <h3>章节草稿</h3>
+                    </div>
+                  </div>
+                  <div id="chapter-list" class="document-list empty-state">还没有章节草稿。</div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/static/observatory.js"></script>
+  </body>
+</html>

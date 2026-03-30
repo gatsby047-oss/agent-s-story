@@ -1,0 +1,137 @@
+{
+  "world": {
+    "world_name": "青岚宗",
+    "phase": "玄月秘境开启前",
+    "time_tick": 0,
+    "public_events": [
+      "外门大比将在七日后决定首批秘境名额"
+    ],
+    "hidden_threads": [
+      "宗门内部疑似有人向外泄露秘境路径"
+    ],
+    "rules": {
+      "realm_order": ["炼气", "筑基", "金丹"],
+      "forbidden_actions": ["公开残杀同门", "在长老殿前强夺秘境令牌"]
+    },
+    "drama_score": 0,
+    "unresolved_hooks": [
+      "谁在暗中推动名额之争提前失控？"
+    ]
+  },
+  "characters": [
+    {
+      "name": "林霄",
+      "identity": "外门弟子",
+      "realm": "炼气九层",
+      "personality": ["隐忍", "机警"],
+      "desire": "进入秘境，借机改变命运",
+      "fear": "在真正成长前被高位者提前碾碎",
+      "bottom_line": "不轻害无辜",
+      "secret": "体内寄宿着一缕来历不明的残魂",
+      "current_goal": "拿到首批秘境名额",
+      "resources": ["残缺心法", "旧飞剑"],
+      "biases": ["不轻信主动示好之人", "警惕宗门高位者"],
+      "emotion_state": {"joy": 8, "anger": 12, "fear": 38, "stress": 42, "hope": 36}
+    },
+    {
+      "name": "顾沉舟",
+      "identity": "内门候补弟子",
+      "realm": "筑基初期",
+      "personality": ["锋利", "骄傲"],
+      "desire": "稳住自己在宗门中的地位",
+      "fear": "被外门弟子动摇自己在宗门中的位置",
+      "bottom_line": "不能当众败给外门弟子",
+      "secret": "曾私下接触过一位身份不明的黑袍人",
+      "current_goal": "压住林霄与其他竞争者的势头",
+      "resources": ["青锋剑", "长老赏赐玉符"],
+      "biases": ["轻视外门弟子", "在众人面前绝不示弱"],
+      "emotion_state": {"joy": 6, "anger": 18, "fear": 10, "stress": 28, "hope": 30}
+    },
+    {
+      "name": "苏晚照",
+      "identity": "丹堂弟子",
+      "realm": "炼气八层",
+      "personality": ["沉稳", "细致"],
+      "desire": "在风波中保全自己并探清真相",
+      "fear": "被卷入派系争斗，最终沦为弃子",
+      "bottom_line": "不愿被人当成弃子",
+      "secret": "她曾在药库外见过与秘境线索有关的古纹",
+      "current_goal": "找到可信赖的盟友",
+      "resources": ["疗伤丹", "手抄药典"],
+      "biases": ["不轻易站队", "更相信亲眼验证过的事实"],
+      "emotion_state": {"joy": 10, "anger": 5, "fear": 24, "stress": 26, "hope": 32}
+    },
+    {
+      "name": "裴九川",
+      "identity": "执事堂杂役弟子",
+      "realm": "炼气七层",
+      "personality": ["谨慎", "圆滑"],
+      "desire": "借乱局向上攀附",
+      "fear": "暴露太早，被真正的大人物先灭口",
+      "bottom_line": "绝不先把自己暴露在台前",
+      "secret": "他掌握一条可能指向内鬼的旧线索",
+      "current_goal": "在双方之间周旋并套出真正有价值的秘密",
+      "resources": ["旧账册", "不起眼的传讯符"],
+      "biases": ["谁都不能全信", "先保命再下注"],
+      "emotion_state": {"joy": 4, "anger": 4, "fear": 34, "stress": 31, "hope": 22}
+    }
+  ],
+  "relationships": [
+    {"from": "林霄", "to": "顾沉舟", "trust": -1, "hostility": 2, "dependency": 0, "suspicion": 1, "fear": 1, "jealousy": 0, "admiration": 1, "utility": 1, "recent_impression": "强势且危险，迟早会针对自己。"},
+    {"from": "顾沉舟", "to": "林霄", "trust": -2, "hostility": 3, "dependency": 0, "suspicion": 1, "fear": 0, "jealousy": 2, "admiration": 1, "utility": 0, "recent_impression": "不该被放任成长的麻烦人物。"},
+    {"from": "林霄", "to": "苏晚照", "trust": 1, "hostility": 0, "dependency": 0, "suspicion": 0, "closeness": 1, "utility": 2, "recent_impression": "看起来比多数人更冷静，也许可以合作。"},
+    {"from": "苏晚照", "to": "林霄", "trust": 1, "hostility": 0, "dependency": 0, "suspicion": 0, "closeness": 1, "utility": 2, "recent_impression": "有韧性，但还不能完全相信。"},
+    {"from": "苏晚照", "to": "裴九川", "trust": 0, "hostility": 0, "dependency": 0, "suspicion": 1, "utility": 1, "recent_impression": "知道的事情不少，但太会藏。"},
+    {"from": "裴九川", "to": "苏晚照", "trust": 0, "hostility": 0, "dependency": 1, "suspicion": 1, "utility": 2, "recent_impression": "也许能从她身上换到更安全的筹码。"},
+    {"from": "顾沉舟", "to": "苏晚照", "trust": 0, "hostility": 0, "dependency": 0, "suspicion": 1, "admiration": 1, "recent_impression": "谨慎聪明，不该轻易推到对立面。"},
+    {"from": "裴九川", "to": "林霄", "trust": 0, "hostility": 0, "dependency": 0, "suspicion": 2, "utility": 2, "recent_impression": "也许会是乱局里最值得下注的那个人。"}
+  ],
+  "locations": [
+    "外门演武场",
+    "丹堂后院",
+    "藏经阁偏廊",
+    "执事堂石阶",
+    "山门古道"
+  ],
+  "chapter_style": {
+    "genre": "玄幻",
+    "tone": "克制、紧张、带伏笔",
+    "focus": "人物冲突与暗线推进"
+  },
+  "director_state": {
+    "mode": "hybrid",
+    "premise": "宗门试炼前夜，多名年轻弟子在秘境名额、宗门暗线与各自秘密之间彼此试探，局势在看似平静的宗门里不断失衡。",
+    "guiding_question": "谁会先在这场名额、同盟与秘密交错的局里，被逼出真正底牌？",
+    "writer_brief": "重点写出名额之争如何一步步逼出人物真实欲望，以及同盟怎样从互相利用滑向危险依赖。",
+    "outline_beats": [
+      {
+        "title": "名额之争真正失控",
+        "guidance": "原本局限在私下试探的名额竞争开始公开化，迫使主要角色无法继续只靠暗手应对。",
+        "source": "outline",
+        "status": "pending",
+        "target_turn": 3,
+        "tags": ["冲突", "权力"]
+      },
+      {
+        "title": "同盟开始付出代价",
+        "guidance": "林霄与苏晚照等人的合作不再只是互换情报，而开始让彼此承担真实风险与后果。",
+        "source": "outline",
+        "status": "pending",
+        "target_turn": 6,
+        "tags": ["关系", "代价"]
+      },
+      {
+        "title": "秘密逼近失守边缘",
+        "guidance": "至少一名关键角色的秘密被进一步逼近，隐藏成本陡然上升。",
+        "source": "outline",
+        "status": "pending",
+        "target_turn": 9,
+        "tags": ["秘密", "异动"]
+      }
+    ]
+  },
+  "meta": {
+    "theme": "宗门试炼",
+    "seed_note": "用于 MVP 验证的固定场景"
+  }
+}
