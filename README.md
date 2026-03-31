@@ -15,14 +15,13 @@
   <img src="https://img.shields.io/badge/backend-FastAPI-009688" alt="FastAPI" />
   <img src="https://img.shields.io/badge/engine-rules%20%2B%20llm-7A4E2D" alt="Rules and LLM" />
   <img src="https://img.shields.io/badge/tests-73%20passing-2E7D32" alt="73 tests passing" />
-  <img src="https://img.shields.io/badge/reviewer-ready-C58B45" alt="Reviewer ready" />
 </p>
 
-> 面试官快速判断：这个项目重点展示的是“持续世界状态 + 多 Agent 分工 + rules/llm 双引擎 + Web 控制台 + 结构化落盘”，而不是文案生成演示。
+> 项目要点：这个项目重点展示的是“持续世界状态 + 多 Agent 分工 + rules/llm 双引擎 + Web 控制台 + 结构化落盘”，而不是单次文案生成。
 
-## 审阅入口
+## 快速入口
 
-- [3 分钟审阅指南](./docs/reviewer-guide.md)
+- [3 分钟项目导览](./docs/project-guide.md)
 - [观察页运行截图](./docs/screenshots/observatory-local.png)
 - 核心代码：[orchestrator](./app/orchestrator.py)、[models](./app/models.py)、[llm_client](./app/llm_client.py)、[web](./app/web.py)
 
@@ -30,7 +29,7 @@
 
 - 这不是一次性 prompt 出文本的 demo，而是一个会维护角色、关系、记忆、导演状态和事件流的 `stateful agent system`。
 - 项目同时支持 `rules` 和 `llm` 两套执行路径：前者用于机制验证和稳定演示，后者用于接入真实模型验证 agent 行为与写作质量。
-- 这份 GitHub 审阅副本在导出前已通过 `73` 个测试，并附上了本地真实运行截图，方便面试官快速判断实现深度。
+- 当前版本已通过 `73` 个测试，并附上了本地真实运行截图。
 
 ## 产品预览
 
@@ -227,7 +226,7 @@ data/demo_run/
 └── llm_trace.jsonl          # 仅 LLM 模式下生成
 ```
 
-这些文件会被观察页直接读取，也可以单独用于评审、回放和 debug。
+这些文件会被观察页直接读取，也可以单独用于核查、回放和 debug。
 
 ## 项目结构
 
@@ -246,7 +245,7 @@ agentstory/
 ├── ui/                      # 三页前端界面
 ├── scenarios/               # 场景与大纲种子
 ├── tests/                   # pytest 测试
-├── docs/                    # logo、架构图、UI 预览与审阅文档
+├── docs/                    # logo、架构图、UI 预览与项目文档
 ├── main.py                  # CLI / UI 启动入口
 └── pyproject.toml
 ```
@@ -296,7 +295,7 @@ python -m mypy app
 
 - [架构图](./docs/architecture.svg)
 - [UI 预览](./docs/ui-preview.svg)
-- [审阅指南](./docs/reviewer-guide.md)
+- [项目导览](./docs/project-guide.md)
 - [变更日志](./CHANGELOG.md)
 - [贡献指南](./CONTRIBUTING.md)
 - [部署说明](./CLAUDE.md)

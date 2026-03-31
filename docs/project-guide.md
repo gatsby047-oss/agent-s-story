@@ -1,8 +1,6 @@
-# 玄幻多 Agent 叙事引擎审阅指南
+# 项目导览
 
-这份文档是给第一次看仓库的面试官或技术审阅者准备的。
-
-如果你只有 3 到 5 分钟，推荐按这个顺序看：
+如果想在 3 到 5 分钟内快速理解仓库，可以按这个顺序看：
 
 1. [README](../README.md)
 2. [运行截图](#运行截图)
@@ -12,7 +10,7 @@
    - `app/llm_client.py`
    - `app/web.py`
 
-## 这个仓库重点想展示什么
+## 这个仓库重点展示什么
 
 这个项目不是一次性 prompt 生成小说的 demo，而是一个有持续状态的 multi-agent 叙事系统原型。
 
@@ -27,14 +25,14 @@
 
 ## 2026-03-31 本地验证结果
 
-本次 GitHub 审阅版本在导出前做了下面这些验证：
+当前仓库在 2026-03-31 做了下面这些验证：
 
 - 测试命令：`python -m pytest tests`
 - 测试结果：`73 passed`
-- 样例运行命令：`python main.py --engine rules --turns 10 --output data/reviewer_demo --no-progress`
+- 样例运行命令：`python main.py --engine rules --turns 10 --output data/demo_run --no-progress`
 - 样例运行结果：`54` 条事件、`2` 份摘要、`1` 章草稿
 - Web 页面检查：首页、创作页、观察页均可正常加载
-- 浏览器运行检查：截图时未捕获前端 console error / pageerror
+- 浏览器运行检查：截图时未捕获前端 `console error` / `pageerror`
 
 ## 运行截图
 
@@ -60,15 +58,13 @@
 - `docker-compose.yml`
 - `render.yaml`
 
-也就是说，这份项目本来就带了容器化和部署入口。
+也就是说，这个仓库本身已经包含容器化和部署入口。
 
-但在当前这台导出机器上，Docker 构建阶段拉取 `python:3.11-slim` 时遇到了外部网络访问失败，无法从 Docker Hub 拉下基础镜像。因此这次提交到 GitHub 的审阅截图，采用的是本地 Python 运行版本，而不是 Docker 容器版本。
+但在本次验证环境里，Docker 构建阶段拉取 `python:3.11-slim` 时遇到了外部网络访问失败，无法从 Docker Hub 拉下基础镜像。因此文档里保留的是本地 Python 运行截图，而不是 Docker 容器截图。
 
-这不是项目代码失败，而是导出环境的网络限制。为了保证仓库里放的是“真实可运行截图”而不是空口说明，我保留了本地运行图，并把 Docker 入口文件一并保留给后续审阅者自行验证。
+这不是项目代码失败，而是镜像拉取阶段的网络限制。仓库仍然保留了 Docker 入口文件，网络条件正常时可以直接按 Docker 路径验证。
 
-## 推荐追问方向
-
-如果你是技术面试官，最值得追问的点是：
+## 值得继续深挖的问题
 
 - 为什么要拆成多 Agent，而不是单 Agent
 - 为什么保留 rules 模式
