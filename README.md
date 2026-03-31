@@ -1,32 +1,36 @@
 # Tasy 玄幻多 Agent 叙事引擎
 
 <p align="center">
-  <img src="docs/logo.svg" alt="Tasy Logo" width="120" />
+  <img src="docs/logo.svg" alt="Tasy Logo" width="108" />
 </p>
 
 <p align="center">
-  <strong>一个本地可运行的状态化 Multi-Agent 叙事实验系统</strong><br />
-  不是一次性写文案，而是让角色、导演、世界规则和写手在持续世界状态里共同推进故事。
+  <strong>一个本地可运行、可观测、可回放的状态化 Multi-Agent 叙事实验系统</strong><br />
+  用角色 Agent、导演 Agent、世界裁定和结构化产物，把“写故事”做成持续状态系统，而不是一次性 prompt demo。
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/backend-FastAPI-009688" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/frontend-Vanilla%20JS-F7DF1E" alt="Vanilla JS" />
   <img src="https://img.shields.io/badge/engine-rules%20%2B%20llm-7A4E2D" alt="Rules and LLM" />
   <img src="https://img.shields.io/badge/tests-73%20passing-2E7D32" alt="73 tests passing" />
   <img src="https://img.shields.io/badge/reviewer-ready-C58B45" alt="Reviewer ready" />
-  <img src="https://img.shields.io/badge/license-MIT-E5B454" alt="MIT License" />
 </p>
 
-## 快速审阅
+> 面试官快速判断：这个项目重点展示的是“持续世界状态 + 多 Agent 分工 + rules/llm 双引擎 + Web 控制台 + 结构化落盘”，而不是文案生成演示。
 
-如果你是第一次看这个仓库，建议按下面顺序：
+## 面试官入口
 
-- 先看 [审阅指南](./docs/reviewer-guide.md)
-- 再看 [面试讲稿](./docs/interview-notes.md)
-- 然后看 [运行截图](#本地运行截图-2026-03-31)
-- 最后进入核心代码：`app/orchestrator.py`、`app/models.py`、`app/llm_client.py`
+- [3 分钟审阅指南](./docs/reviewer-guide.md)
+- [面试讲稿](./docs/interview-notes.md)
+- [观察页运行截图](./docs/screenshots/observatory-local.png)
+- 核心代码：[orchestrator](./app/orchestrator.py)、[models](./app/models.py)、[llm_client](./app/llm_client.py)、[web](./app/web.py)
+
+## 三句话看完
+
+- 这不是一次性 prompt 出文本的 demo，而是一个会维护角色、关系、记忆、导演状态和事件流的 `stateful agent system`。
+- 项目同时支持 `rules` 和 `llm` 两套执行路径：前者用于机制验证和稳定演示，后者用于接入真实模型验证 agent 行为与写作质量。
+- 这份 GitHub 审阅副本在导出前已通过 `73` 个测试，并附上了本地真实运行截图，方便面试官快速判断实现深度。
 
 ## 产品预览
 
