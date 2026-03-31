@@ -109,7 +109,7 @@
 
   <!-- Hero Section -->
   <rect x="620" y="105" width="260" height="150" fill="url(#card)" rx="6" stroke="#475569"/>
-  <text x="630" y="130" fill="#60a5fa" font-size="12" font-weight="bold">Tasy 叙事控制台</text>
+  <text x="630" y="130" fill="#60a5fa" font-size="12" font-weight="bold">叙事控制台</text>
   <text x="630" y="155" fill="#94a3b8" font-size="9">玄幻多Agent叙事实验项目</text>
   <text x="630" y="175" fill="#64748b" font-size="8">让角色基于记忆做决策</text>
   <text x="630" y="190" fill="#64748b" font-size="8">让导演调度戏剧节奏</text>

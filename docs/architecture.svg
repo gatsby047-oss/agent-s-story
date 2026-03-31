@@ -25,7 +25,7 @@
   <rect width="800" height="600" fill="url(#bgGrad)" rx="12"/>
 
   <!-- Title -->
-  <text x="400" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#e2e8f0" text-anchor="middle">Tasy 叙事引擎架构</text>
+  <text x="400" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#e2e8f0" text-anchor="middle">叙事引擎架构</text>
 
   <!-- Scenario Box -->
   <rect x="40" y="70" width="120" height="60" rx="8" fill="url(#boxGrad)" filter="url(#shadow)"/>

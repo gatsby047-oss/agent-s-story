@@ -1,4 +1,4 @@
-# Tasy Reviewer Guide
+# 玄幻多 Agent 叙事引擎审阅指南
 
 这份文档是给第一次看仓库的面试官或技术审阅者准备的。
 
@@ -14,7 +14,7 @@
 
 ## 这个仓库重点想展示什么
 
-Tasy 不是一次性 prompt 生成小说的 demo，而是一个有持续状态的 multi-agent 叙事系统原型。
+这个项目不是一次性 prompt 生成小说的 demo，而是一个有持续状态的 multi-agent 叙事系统原型。
 
 它重点展示的是：
 

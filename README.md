@@ -1,7 +1,7 @@
-# Tasy 玄幻多 Agent 叙事引擎
+# 玄幻多 Agent 叙事引擎
 
 <p align="center">
-  <img src="docs/logo.svg" alt="Tasy Logo" width="108" />
+  <img src="docs/logo.svg" alt="Project Logo" width="108" />
 </p>
 
 <p align="center">
@@ -35,11 +35,11 @@
 
 这是 2026-03-31 本地真实运行时抓取的观察页截图，不是静态设计图：
 
-![Tasy Observatory Preview](./docs/screenshots/observatory-local.png)
+![Observatory Preview](./docs/screenshots/observatory-local.png)
 
 ## 它是什么
 
-Tasy 是一个玄幻题材的多 Agent 叙事原型，目标不是“给一句提示词，直接吐一段小说”，而是把故事拆成一套可持续运行的系统：
+这个项目是一个玄幻题材的多 Agent 叙事原型，目标不是“给一句提示词，直接吐一段小说”，而是把故事拆成一套可持续运行的系统：
 
 - 角色 Agent 根据目标、恐惧、记忆、关系和成长状态做决策
 - 导演 Agent 根据大纲拍点、当前戏剧问题和世界局势决定是否注入事件
