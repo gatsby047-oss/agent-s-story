@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>一个本地可运行、可观测、可回放的状态化 Multi-Agent 叙事实验系统</strong><br />
-  用角色 Agent、导演 Agent、世界裁定和结构化产物，把“写故事”做成持续状态系统，而不是一次性 prompt demo。
+  用角色 Agent、导演 Agent、世界裁定和结构化产物，把“写故事”做成持续状态系统，而不是一次性 prompt demo。<br />
+  当前版本是面向多 Agent 互动式小说创作系统的雏形验证，以玄幻题材作为主要测试载体，后续可扩展到更多题材与类型。
 </p>
 
 <p align="center">
