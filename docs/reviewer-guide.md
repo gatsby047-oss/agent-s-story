@@ -5,9 +5,8 @@
 如果你只有 3 到 5 分钟，推荐按这个顺序看：
 
 1. [README](../README.md)
-2. [面试讲稿](./interview-notes.md)
-3. [运行截图](#运行截图)
-4. 核心代码：
+2. [运行截图](#运行截图)
+3. 核心代码：
    - `app/orchestrator.py`
    - `app/models.py`
    - `app/llm_client.py`

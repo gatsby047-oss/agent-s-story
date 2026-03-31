@@ -19,10 +19,9 @@
 
 > 面试官快速判断：这个项目重点展示的是“持续世界状态 + 多 Agent 分工 + rules/llm 双引擎 + Web 控制台 + 结构化落盘”，而不是文案生成演示。
 
-## 面试官入口
+## 审阅入口
 
 - [3 分钟审阅指南](./docs/reviewer-guide.md)
-- [面试讲稿](./docs/interview-notes.md)
 - [观察页运行截图](./docs/screenshots/observatory-local.png)
 - 核心代码：[orchestrator](./app/orchestrator.py)、[models](./app/models.py)、[llm_client](./app/llm_client.py)、[web](./app/web.py)
 
@@ -246,7 +245,7 @@ agentstory/
 ├── ui/                      # 三页前端界面
 ├── scenarios/               # 场景与大纲种子
 ├── tests/                   # pytest 测试
-├── docs/                    # logo、架构图、UI 预览与面试讲稿
+├── docs/                    # logo、架构图、UI 预览与审阅文档
 ├── main.py                  # CLI / UI 启动入口
 └── pyproject.toml
 ```
@@ -297,7 +296,6 @@ python -m mypy app
 - [架构图](./docs/architecture.svg)
 - [UI 预览](./docs/ui-preview.svg)
 - [审阅指南](./docs/reviewer-guide.md)
-- [面试讲稿](./docs/interview-notes.md)
 - [变更日志](./CHANGELOG.md)
 - [贡献指南](./CONTRIBUTING.md)
 - [部署说明](./CLAUDE.md)
